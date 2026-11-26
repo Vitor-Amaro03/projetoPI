@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Administrativo</title>
+</head>
+<body>
+  <h1 id="boas-vindas">Painel Administrativo</h1>
+  <button id="btn-sair">Sair</button>
+
+  <script>
+    const usuario = JSON.parse(sessionStorage.getItem('usuarioLogado'));
+    const tipo = sessionStorage.getItem('tipoUsuario');
+
+    if (!usuario || tipo !== 'admin') {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('boas-vindas').textContent = `Bem-vindo, ${usuario.nome}!`;
+    }
+
+    document.getElementById('btn-sair').addEventListener('click', () => {
+      sessionStorage.clear();
+      window.location.href = '/login.html';
+    });
+  </script>
+</body>
+</html>
