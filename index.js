@@ -50,37 +50,94 @@ app.post('/api/login', async (req, res) => {
     return res.status(500).json({ erro: 'Erro interno no servidor.' });
   }
 }); 
-
-app.listen(port, () => {
-  console.log(`Servidor rodando em http://localhost:${port}`);
-});
-
+// ROTA GET: Listar todas as kitnets
 app.get('/api/kitnets', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM tb_kitnets');
-    res.json(rows);
+    const [kitnets] = await pool.query(
+      'SELECT * FROM tb_kitnets ORDER BY id_kitnet DESC'
+    );
+    return res.json(kitnets);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ erro: 'Erro ao buscar kitnets' });
+    console.error('Erro ao buscar kitnets:', err);
+    return res.status(500).json({ erro: 'Erro interno no servidor.' });
   }
 });
 
-app.post('/api/clientes', async (req, res) => {
-  const { nome_completo, CPF, email, senha, telefone } = req.body;
+// ROTA POST: Cadastrar uma nova kitnet
+app.post('/api/kitnets', async (req, res) => {
+  const { endereco, bairro, numero, valor_aluguel, disponibilidade } = req.body;
+
+  if (!endereco || !bairro || !numero || !valor_aluguel || !disponibilidade) {
+    return res.status(400).json({ erro: 'Preencha todos os campos da kitnet.' });
+  }
 
   try {
     const sql = `
-      INSERT INTO tb_clientes (nome_completo, CPF, email, senha, telefone)
+      INSERT INTO tb_kitnets (endereco, bairro, numero, valor_aluguel, disponibilidade)
       VALUES (?, ?, ?, ?, ?)
     `;
-    const [result] = await pool.query(sql, [nome_completo, CPF, email, senha, telefone]);
+    const [result] = await pool.query(sql, [
+      endereco,
+      bairro,
+      Number(numero),
+      Number(valor_aluguel),
+      disponibilidade
+    ]);
 
-    res.status(201).json({
-      mensagem: 'Cliente cadastrado com sucesso!',
-      id_cliente: result.insertId
+    return res.status(201).json({
+      mensagem: 'Kitnet cadastrada com sucesso!',
+      id_kitnet: result.insertId
     });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ erro: 'Erro ao cadastrar cliente (verifique CPF/email duplicado)' });
+    console.error('Erro ao cadastrar kitnet:', err);
+    return res.status(500).json({ erro: 'Erro interno no servidor.' });
   }
+});
+
+app.get('/api/kitnets', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM tb_kitnets');
+        res.json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ erro: 'Erro ao buscar kitnets' });
+    }
+});
+
+app.post('/api/clientes', async (req, res) => {
+    const { nome_completo, CPF, email, senha, telefone } = req.body;
+    
+    if (!nome_completo || !CPF || !email || !senha || !telefone) {
+        return res.status(400).json({ erro: 'Preencha todos os campos obrigatórios.' });
+    }
+    
+    try {
+        const sql = `
+        INSERT INTO tb_clientes (nome_completo, CPF, email, senha, telefone)
+        VALUES (?, ?, ?, ?, ?)
+        `;
+        const [result] = await pool.query(sql, [
+            nome_completo,
+            CPF,
+            email,
+            senha,
+            telefone
+        ]);
+        
+        return res.status(201).json({
+            mensagem: 'Cadastro realizado com sucesso!',
+            id_cliente: result.insertId
+        });
+    } catch (err) {
+        if (err.errno === 1062 || err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ erro: 'Este CPF ou e-mail já está cadastrado.' });
+        }
+        
+        console.error('Erro ao cadastrar cliente:', err);
+        return res.status(500).json({ erro: 'Erro interno no servidor.' });
+    }
+});
+
+app.listen(port, () => {
+  console.log(`Servidor rodando em http://localhost:${port}`);
 });

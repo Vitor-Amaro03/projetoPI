@@ -1,27 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Painel Administrativo</title>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo</title>
 </head>
+
 <body>
-  <h1 id="boas-vindas">Painel Administrativo</h1>
-  <button id="btn-sair">Sair</button>
+    <h1 id="boas-vindas">Painel Administrativo</h1>
+    <button id="btn-sair">Sair</button>
 
-  <script>
-    const usuario = JSON.parse(sessionStorage.getItem('usuarioLogado'));
-    const tipo = sessionStorage.getItem('tipoUsuario');
+    <script>
+        const usuario = JSON.parse(sessionStorage.getItem('usuarioLogado'));
+        const tipo = sessionStorage.getItem('tipoUsuario');
 
-    if (!usuario || tipo !== 'admin') {
-      window.location.href = '/login.html';
-    } else {
-      document.getElementById('boas-vindas').textContent = `Bem-vindo, ${usuario.nome}!`;
-    }
+        if (!usuario || tipo !== 'admin') {
+            window.location.href = '/login.html';
+        } else {
+            document.getElementById('boas-vindas').textContent = `Bem-vindo, ${usuario.nome}!`;
+        }
 
-    document.getElementById('btn-sair').addEventListener('click', () => {
-      sessionStorage.clear();
-      window.location.href = '/login.html';
-    });
-  </script>
+        document.getElementById('btn-sair').addEventListener('click', () => {
+            sessionStorage.clear();
+            window.location.href = '/login.html';
+        });
+    </script>
+
+    <h2>Cadastrar Nova Kitnet</h2>
+
+    <form id="form-kitnet">
+        <input type="text" id="kit-endereco" placeholder="Endereço (Rua/Av.)" maxlength="100" required>
+        <input type="text" id="kit-bairro" placeholder="Bairro" maxlength="50" required>
+        <input type="number" id="kit-numero" placeholder="Número" required>
+        <input type="number" id="kit-valor" placeholder="Valor do aluguel (ex: 1200.00)" step="0.01" min="0" required>
+
+        <select id="kit-disponibilidade" required>
+            <option value="Disponível">Disponível</option>
+            <option value="Indisponível">Indisponível</option>
+            <option value="Manutenção">Manutenção</option>
+        </select>
+
+        <button type="submit">Cadastrar Kitnet</button>
+        <p id="mensagem-kitnet"></p>
+    </form>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
