@@ -1,187 +1,285 @@
-const formLogin = document.getElementById("form-login");
-const formCadastro = document.getElementById("form-cadastro");
+(() => {
+  "use strict";
 
-if (formCadastro) {
-  formCadastro.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  // BARRA SUPERIOR AO ROLAR
+  const topbar = document.getElementById("topbar");
 
-    const dadosCliente = {
-      nome_completo: document.getElementById("cad-nome").value.trim(),
-      CPF: document.getElementById("cad-cpf").value.trim(),
-      email: document.getElementById("cad-email").value.trim(),
-      telefone: document.getElementById("cad-telefone").value.trim(),
-      senha: document.getElementById("cad-senha").value,
+  if (topbar) {
+    const updateTopbar = () => {
+      topbar.classList.toggle("is-scrolled", window.scrollY > 40);
     };
 
-    const msg = document.getElementById("mensagem-cadastro");
+    window.addEventListener("scroll", updateTopbar, { passive: true });
+    updateTopbar();
+  }
 
-    try {
-      const resposta = await fetch("/api/clientes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dadosCliente),
-      });
+  // SCROLL HORIZONTAL NA SEÇÃO DE KITNETS (MUDANÇA DE EIXO)
+  const hSection = document.querySelector(".horizontal-section");
+  const hTrack = document.getElementById("horizontalTrack");
+  const hFill = document.getElementById("horizontalFill");
 
-      const resultado = await resposta.json();
+  if (hSection && hTrack) {
+    let maxTranslate = 0;
+    let ticking = false;
 
-      if (!resposta.ok) {
-        msg.textContent =
-          resultado.erro || "Não foi possível concluir o cadastro.";
+    function updateHorizontalLayout() {
+      if (window.innerWidth <= 850) {
+        hSection.style.height = "";
+        hTrack.style.transform = "";
+        maxTranslate = 0;
         return;
       }
 
-      msg.textContent = resultado.mensagem;
-      formCadastro.reset();
-
-      sessionStorage.setItem(
-        "usuarioLogado",
-        JSON.stringify({
-          id: resultado.id_cliente,
-          nome: dadosCliente.nome_completo,
-          email: dadosCliente.email,
-        })
-      );
-      sessionStorage.setItem("tipoUsuario", "cliente");
-
-      setTimeout(() => {
-        window.location.href = "/home.html";
-      }, 1000);
-    } catch (erro) {
-      console.error("Erro na requisição de cadastro:", erro);
-      msg.textContent = "Erro de conexão com o servidor.";
+      maxTranslate = Math.max(0, hTrack.scrollWidth - window.innerWidth);
+      hSection.style.height = `${window.innerHeight + maxTranslate}px`;
+      updateHorizontalPosition();
     }
-  });
-}
 
-if (formLogin) {
-  formLogin.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    function updateHorizontalPosition() {
+      ticking = false;
 
-    const email = document.getElementById("login-email").value.trim();
-    const senha = document.getElementById("login-senha").value;
-    const msg = document.getElementById("mensagem-login");
+      if (window.innerWidth <= 850 || maxTranslate <= 0) return;
 
-    try {
-      const resposta = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, senha }),
+      const rect = hSection.getBoundingClientRect();
+      const scrollable = hSection.offsetHeight - window.innerHeight;
+      const progress = scrollable > 0
+        ? Math.min(1, Math.max(0, -rect.top / scrollable))
+        : 0;
+
+      const offsetX = progress * maxTranslate;
+      hTrack.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
+
+      if (hFill) {
+        hFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+    }
+
+    function onHorizontalScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateHorizontalPosition);
+      }
+    }
+
+    window.addEventListener("scroll", onHorizontalScroll, { passive: true });
+    window.addEventListener("resize", updateHorizontalLayout);
+    window.addEventListener("load", updateHorizontalLayout);
+    updateHorizontalLayout();
+  }
+
+  // REVELAÇÃO SUAVE AO ROLAR (TEXTOS E SEÇÕES VERTICAIS)
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealGroups = [
+      { selector: "#blumenau .secao-header > *", stagger: 90 },
+      { selector: ".carrossel-controles", stagger: 0 },
+      { selector: ".blumenau-carrossel", stagger: 0 },
+      { selector: ".manifesto__inner > *", stagger: 100 },
+      { selector: ".cadastro-container", stagger: 0 }
+    ];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const el = entry.target;
+          const delay = Number(el.dataset.revealDelay || 0);
+
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+
+          setTimeout(() => {
+            el.classList.remove("reveal", "is-visible");
+            el.style.removeProperty("--reveal-delay");
+          }, delay + 900);
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    revealGroups.forEach(({ selector, stagger }) => {
+      const elements = document.querySelectorAll(selector);
+
+      elements.forEach((el, index) => {
+        const delay = index * stagger;
+        el.classList.add("reveal");
+        el.dataset.revealDelay = String(delay);
+        if (delay > 0) {
+          el.style.setProperty("--reveal-delay", `${delay}ms`);
+        }
+        observer.observe(el);
+      });
+    });
+  }
+
+  // CARROSSEL DE BLUMENAU
+  const carrossel = document.getElementById("blumenauCarrossel");
+
+  if (carrossel) {
+    const track = carrossel.querySelector(".carrossel-track");
+    const slides = [...carrossel.querySelectorAll(".carrossel-slide")];
+    const dots = [...carrossel.querySelectorAll(".carrossel-dots .dot")];
+    const prev = document.querySelector("#blumenau .carrossel-btn.prev");
+    const next = document.querySelector("#blumenau .carrossel-btn.next");
+    const contador = document.getElementById("carrosselContador");
+
+    let current = 0;
+    let timer = null;
+    let touchStartX = 0;
+
+    function goToSlide(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("ativo", i === current);
       });
 
-      const dados = await resposta.json();
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("ativo", i === current);
+      });
 
-      if (!resposta.ok) {
-        msg.textContent = dados.erro || "Não foi possível fazer login.";
-        return;
+      if (contador) {
+        const atual = String(current + 1).padStart(2, "0");
+        const total = String(slides.length).padStart(2, "0");
+        contador.textContent = `${atual} / ${total}`;
       }
-
-      sessionStorage.setItem("usuarioLogado", JSON.stringify(dados.usuario));
-      sessionStorage.setItem("tipoUsuario", dados.tipo);
-
-      if (dados.tipo === "admin") {
-        window.location.href = "/admin.html";
-      } else {
-        window.location.href = "/index.html";
-      }
-    } catch (erro) {
-      console.error("Erro na requisição de login:", erro);
-      msg.textContent = "Erro de conexão com o servidor.";
     }
-  });
-}
 
-async function cadastrarCliente(dadosCliente) {
-  try {
-    const resposta = await fetch("/api/clientes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(dadosCliente),
+    function startAutoplay() {
+      stopAutoplay();
+      timer = setInterval(() => goToSlide(current + 1), 6000);
+    }
+
+    function stopAutoplay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    prev?.addEventListener("click", () => {
+      goToSlide(current - 1);
+      startAutoplay();
     });
 
-    const resultado = await resposta.json();
-    console.log(resultado);
-  } catch (erro) {
-    console.error("Erro ao enviar cadastro:", erro);
+    next?.addEventListener("click", () => {
+      goToSlide(current + 1);
+      startAutoplay();
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        goToSlide(i);
+        startAutoplay();
+      });
+    });
+
+    carrossel.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+
+    carrossel.addEventListener(
+      "touchend",
+      (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          goToSlide(diff < 0 ? current + 1 : current - 1);
+          startAutoplay();
+        }
+      },
+      { passive: true }
+    );
+
+    carrossel.addEventListener("mouseenter", stopAutoplay);
+    carrossel.addEventListener("mouseleave", startAutoplay);
+
+    goToSlide(0);
+    startAutoplay();
   }
-}
 
-document.addEventListener("DOMContentLoaded", carregarKitnets);
+  // TEMA CLARO E ESCURO
+  const themeBtn = document.getElementById("themeBtn");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-const formKitnet = document.getElementById('form-kitnet');
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem("theme") || "light";
+    } catch {
+      return "light";
+    }
+  }
 
-if (formKitnet) {
-  formKitnet.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const novaKitnet = {
-      endereco: document.getElementById('kit-endereco').value.trim(),
-      bairro: document.getElementById('kit-bairro').value.trim(),
-      numero: document.getElementById('kit-numero').value,
-      valor_aluguel: document.getElementById('kit-valor').value,
-      disponibilidade: document.getElementById('kit-disponibilidade').value
-    };
-
-    const msg = document.getElementById('mensagem-kitnet');
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
 
     try {
-      const resposta = await fetch('/api/kitnets', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novaKitnet)
-      });
-
-      const resultado = await resposta.json();
-
-      if (!resposta.ok) {
-        msg.textContent = resultado.erro || 'Erro ao cadastrar kitnet.';
-        return;
-      }
-
-      msg.textContent = resultado.mensagem;
-      formKitnet.reset();
-
-      if (document.getElementById('lista-kitnets')) {
-        carregarKitnets();
-      }
-    } catch (erro) {
-      console.error('Erro ao enviar kitnet:', erro);
-      msg.textContent = 'Erro de conexão com o servidor.';
-    }
-  });
-}
-
-async function carregarKitnets() {
-  const container = document.getElementById('lista-kitnets');
-  if (!container) return;
-
-  try {
-    const resposta = await fetch('/api/kitnets');
-    const kitnets = await resposta.json();
-
-    if (!Array.isArray(kitnets) || kitnets.length === 0) {
-      container.innerHTML = '<p>Nenhuma kitnet cadastrada ainda.</p>';
-      return;
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Ignora erro de armazenamento em modo restrito
     }
 
-    container.innerHTML = kitnets.map((kitnet) => {
-      const valorFormatado = Number(kitnet.valor_aluguel).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "dark" ? "#68574D" : "#eee8de");
+    }
 
-      return `
-        <article class="card-kitnet">
-          <h3>${kitnet.bairro} — Nº ${kitnet.numero}</h3>
-          <p><strong>Endereço:</strong> ${kitnet.endereco}</p>
-          <p><strong>Aluguel:</strong> ${valorFormatado}</p>
-          <p><strong>Status:</strong> ${kitnet.disponibilidade}</p>
-        </article>
-      `;
-    }).join('');
-  } catch (erro) {
-    console.error('Erro ao carregar kitnets:', erro);
-    container.innerHTML = '<p>Não foi possível carregar as kitnets.</p>';
+    if (themeBtn) {
+      themeBtn.textContent = theme === "dark" ? "Claro" : "Escuro";
+      themeBtn.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+      );
+    }
   }
-}
 
-document.addEventListener('DOMContentLoaded', carregarKitnets);
+  applyTheme(getSavedTheme());
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  // MÁSCARA DE WHATSAPP E ENVIO DO FORMULÁRIO
+  const whatsappInput = document.getElementById("whatsapp");
+
+  if (whatsappInput) {
+    whatsappInput.addEventListener("input", (e) => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 6) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      }
+      e.target.value = v;
+    });
+  }
+
+  const form = document.querySelector("#cadastro form");
+
+  if (form) {
+    const status = document.createElement("p");
+    status.className = "form-status";
+    status.setAttribute("aria-live", "polite");
+    form.appendChild(status);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = form.nome.value.trim();
+      status.textContent = `Obrigado, ${nome}! Recebemos seus dados e entraremos em contato em breve.`;
+      form.reset();
+    });
+  }
+})();

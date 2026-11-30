@@ -1,198 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
- 
+<html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARTIN MARTIN MORADIAS</title>
-  <link rel="stylesheet" href="css/style.css">"
+
+  <meta name="theme-color" content="#eee8de">
+  <meta name="description" content="Encontre sua kitnet ideal em Blumenau, Santa Catarina. Conheça nossas unidades e solicite atendimento.">
+
+  <title>MARTIN MARTIN MORADIAS | Kitnets em Blumenau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
- 
+
 <body>
- 
+
+  <!-- =====================================================
+       NAVEGAÇÃO SUPERIOR MINIMALISTA
+       ===================================================== -->
+
+  <nav class="topbar" id="topbar" aria-label="Navegação principal">
+    <a href="#" class="topbar__brand">MARTIN MARTIN</a>
+
+    <div class="topbar__links">
+      <a href="#blumenau">Blumenau</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#cadastro">Contato</a>
+    </div>
+
+    <button
+      class="theme-btn"
+      id="themeBtn"
+      type="button"
+      aria-label="Alternar tema claro e escuro"
+    >
+      Escuro
+    </button>
+  </nav>
+
+  <!-- =====================================================
+       HERO COM VÍDEO ARQUITETÔNICO
+       ===================================================== -->
+
   <header class="cabecalho">
-    <div class="container">
- 
-      <section class="hero">
- 
-        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/capa.jpg">
-          <source src="image/gemini_generated_video_a98828e1.mp4" type="video/mp4">
-        </video>
- 
-        <div class="hero__overlay"></div>
- 
-        <div class="hero__content">
-          <h1 class="hero__title">MARTIN MARTIN MORADIAS</h1>
-          <p class="hero__subtitle">Kitnets para alugar em Santa Catarina</p>
-        </div>
- 
-        <a class="hero__button" href="https://wa.me/5548999999999" target="_blank" rel="noopener">
-          Fale conosco no WhatsApp
-        </a>
-      </section>
- 
-      <main>
-       <section class="blumenau-section" id="blumenau">
-  <div class="blumenau-container">
-   
-    <header class="blumenau-header">
-      <span class="blumenau-eyebrow">Santa Catarina</span>
-      <h2 class="blumenau-title">Viva o charme e a cultura de Blumenau</h2>
-      <p class="blumenau-subtitle">
-       O charme da tradição germânica a poucos minutos de você. Explore a 
-       autêntica arquitetura enxaimel, saboreie a gastronomia artesanal e respire o ar puro de nossas áreas verdes preservadas.
-      </p>
-    </header>
+    <section class="hero">
+      <video
+        class="hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="img/capa.jpg"
+      >
+        <source
+          src="video/gemini_generated_video_a98828e1.mp4"
+          type="video/mp4"
+        >
+      </video>
 
-    <div class="esteira">
-  <div class="esteira-faixa">
-    
-    <img src="image/barzinho.jpg" alt="Logo 1">
-    <img src="image/beto carrero.jpg" alt="Logo 2">
-    <img src="image/parque.jpg" alt="Logo 3">
-    
-    
-    <img src="image/barzinho.jpg" alt="Logo 1">
-    <img src="image/beto carrero.jpg" alt="Logo 2">
-    <img src="image/parque.jpg" alt="Logo 3">
+      <div class="hero__overlay"></div>
 
-    <img src="image/barzinho.jpg" alt="Logo 1">
-    <img src="image/beto carrero.jpg" alt="Logo 2">
-    <img src="image/parque.jpg" alt="Logo 3">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Blumenau • Santa Catarina</span>
 
-    <img src="image/barzinho.jpg" alt="Logo 1">
-    <img src="image/beto carrero.jpg" alt="Logo 2">
-    <img src="image/parque.jpg" alt="Logo 3">
-  </div>
-</div>
- 
+        <h1 class="hero__title">
+          MARTIN MARTIN<br>MORADIAS
+        </h1>
 
-                   <p id="pousadas">POUSADAS</p>
-    <div class="blumenau-grid">
-      <!-- Card 1 -->
-      <article class="blumenau-card">
-        <div class="card-image-wrapper">
-          <img src="image/barzinho.jpg" alt="Arquitetura enxaimel no Parque Vila Germânica em Blumenau">
-          <span class="card-tag">ver mais</span>
-        </div>
-        <div class="card-content">
-          <h3>Seu canto reservado com total liberdade</h3>
-          <p>Privacidade, clima acolhedor e o charme da arquitetura enxaimel. 
-            Desfrute de noites tranquilas e acorde com um café da manhã artesanal preparado especialmente para vocês desacelerarem juntos.</p>
-          <span class="card-location">Bairro Velha</span>
-        </div>
-      </article>
- 
-      <!-- Card 2 -->
-      <article class="blumenau-card">
-        <div class="card-image-wrapper">
-          <img src="image/oktorbefets.jpg" alt="Fachada histórica da Rua XV de Novembro em Blumenau">
-          <span class="card-tag">ver mais</span>
-        </div>
-        <div class="card-content">
-          <h3>O melhor custo-benefício para aproveitar o destino</h3>
-          <p>Hospedagem funcional, limpa e acolhedora 
-            sem pesar no bolso. Economize na diária para aproveitar ainda mais a gastronomia artesanal e os passeios culturais da região.</p>
-          <span class="card-location">Centro</span>
-        </div>
-      </article>
- 
-      <!-- Card 3 -->
-      <article class="blumenau-card">
-        <div class="card-image-wrapper">
-          <img src="image/parque.jpg" alt="Trilhas e natureza no Parque Nacional da Serra do Itajaí">
-          <span class="card-tag">ver mais</span>
-        </div>
-        <div class="card-content">
-          <h3>Praticidade e conforto na medida certa</h3>
-          <p>Tudo o que você precisa para descansar bem: ambiente compacto, organizado e cercado pelo verde. Ideal para
-             quem busca uma estadia sem frescuras e perto de tudo.</p>
-          <span class="card-location">Bairro Velha</span>
-        </div>
-      </article>
- 
-      <!-- Card 4 -->
-      <article class="blumenau-card">
-        <div class="card-image-wrapper">
-          <img src="image/oktorbefets.jpg" alt="Cervejarias artesanais na Rota da Cerveja em Blumenau">
-          <span class="card-tag">ver mais</span>
-        </div>
-        <div class="card-content">
-          <h3>Simples, acolhedora e cercada pela natureza</h3>
-          <p>O essencial feito com capricho. Descanse em um espaço tranquilo e reservado,
-             perfeito para recarregar as energias em meio ao clima germânico e ao ar puro.</p>
-          <span class="card-location">Centro & Região</span>
-        </div>
-      </article>
-    </div>
- </div>
+        <p class="hero__subtitle">
+          Kitnets para alugar em Santa Catarina
+        </p>
 
-</section>
-      </main>
+        <div class="hero__actions">
+          <a
+            class="hero__button"
+            href="https://wa.me/5548999999999"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fale conosco no WhatsApp
+          </a>
 
-    </section>
-      </main>
- 
-<section class="footer-cadastro-kitnets">
-  <div class="cadastro-container">
-   
-    <!-- Coluna Esquerda: Imagem -->
-    <div class="cadastro-imagem">
-      <!-- Substitua o src pela foto real da sua kitnet -->
-      <img src="image/paraiaa.jpg" Interior de Kitnet moderna em Blumenau">
-      <div class="imagem-legenda">
-        <span>Unidade Decorada</span>
-        <span>Blumenau • SC</span>
+          <a class="hero__link" href="#unidades">
+            Ver unidades ↓
+          </a>
+        </div>
       </div>
-    </div>
- 
-    <!-- Coluna Direita: Formulário -->
-    <div class="cadastro-formulario">
-      <h2>ENCONTRE SUA KITNET IDEAL<br>EM BLUMENAU</h2>
-      <div class="divisor"></div>
- 
-      <form action="#" method="POST">
-        <div class="campo-grupo">
-          <label for="nome">Nome *</label>
-          <input type="text" id="nome" name="nome" required>
-        </div>
- 
-        <div class="campo-grupo">
-          <label for="sobrenome">Sobrenome *</label>
-          <input type="text" id="sobrenome" name="sobrenome" required>
-        </div>
- 
-        <div class="campo-grupo">
-          <label for="whatsapp">WhatsApp (com DDD) *</label>
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(47) 99999-9999" required>
-        </div>
- 
-        <div class="campo-grupo">
-          <label for="email">E-mail *</label>
-          <input type="email" id="email" name="email" required>
-        </div>
- 
-        <div class="campo-checkbox">
-          <input type="checkbox" id="lgpd" name="lgpd" required>
-          <label for="lgpd">
-            Concordo em receber disponibilidades e valores de locação e entendo que posso cancelar a inscrição a qualquer momento.
-          </label>
-        </div>
-        <button type="submit" class="btn-principal">SOLICITAR CONTATO</button>
-      </form>
-      <!-- Botão Secundário (Catálogo / Tabela de Valores) -->
-      <a href="catalogo-kitnets.pdf" download class="btn-secundario">
-        <span class="btn-texto">BAIXAR TABELA E PLANTAS</span>
-        <span class="btn-icone"></span>
-      </a>
-    </div>
- 
-  </div>
-</section>
- 
+    </section>
+  </header>
 
- 
+  <!-- =====================================================
+       CONTEÚDO PRINCIPAL
+       ===================================================== -->
+
+  <main>
+
+    <!-- =====================================================
+         BLUMENAU — CARROSSEL DE PONTOS TURÍSTICOS
+         ===================================================== -->
+
+    <section class="blumenau-section" id="blumenau">
+      <div class="container">
+
+        <div class="blumenau-topo">
+          <header class="secao-header">
+            <span class="eyebrow">
+              Santa Catarina • Vale Europeu
+            </span>
+
+            <h2 class="secao-titulo">
+              Viva o charme e a cultura de Blumenau
+            </h2>
+
+            <p class="secao-subtitulo">
+              Tradição germânica, arquitetura enxaimel,
+              gastronomia artesanal e áreas verdes preservadas
+              a poucos minutos do seu dia a dia.
+            </p>
+          </header>
+
+          <div class="carrossel-controles" aria-label="Controles do carrossel">
+            <span class="carrossel-contador" id="carrosselContador">01 / 04</span>
+
+            <div class="carrossel-setas">
+              <button
+                type="button"
+                class="carrossel-btn prev"
+                aria-label="Ponto turístico anterior"
+              >
+                ←
+              </button>
+
+              <button
+                type="button"
+                class="carrossel-btn next"
+                aria-label="Próximo ponto turístico"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="blumenau-carrossel" id="blumenauCarrossel">
+          <div class="carrossel-viewport">
+            <div class="carrossel-track">
+
+              <article class="carrossel-slide ativo">
+                <div class="slide-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1200&q=80"
+                    alt="Parque Vila Germânica em Blumenau"
+                    loading="lazy"
+                  >
+                  <span class="card-tag">Cultura &amp; Eventos</span>
+                </div>
+
+                <div class="slide-content">
+                  <span class="slide-numero">01</span>
+                  <h3>Parque Vila Germânica</h3>
+                  <p>
+                    O coração cultural da cidade, com arquitetura
+                    inspirada nas vilas europeias, lojas típicas,
+                    gastronomia local e palco da Oktoberfest.
+                  </p>
+                  <span class="card-location">Bairro Velha • Blumenau</span>
+                </div>
+              </article>
+
+              <article class="carrossel-slide">
+                <div class="slide-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+                    alt="Rua XV de Novembro em Blumenau"
+                    loading="lazy"
+                  >
+                  <span class="card-tag">História &amp; Comércio</span>
+                </div>
+
+                <div class="slide-content">
+                  <span class="slide-numero">02</span>
+                  <h3>Rua XV de Novembro</h3>
+                  <p>
+                    O principal corredor histórico e comercial de
+                    Blumenau, reunindo construções preservadas,
+                    cafés acolhedores e o Castelinho da Havan.
+                  </p>
+                  <span class="card-location">Centro • Blumenau</span>
+                </div>
+              </article>
+
+              <article class="carrossel-slide">
+                <div class="slide-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80"
+                    alt="Parque Ramiro Ruediger em Blumenau"
+                    loading="lazy"
+                  >
+                  <span class="card-tag">Natureza</span>
+                </div>
+
+                <div class="slide-content">
+                  <span class="slide-numero">03</span>
+                  <h3>Parque Ramiro Ruediger</h3>
+                  <p>
+                    Um ponto de encontro ao ar livre ideal para
+                    caminhadas, esportes e descanso ao redor do lago,
+                    próximo à Vila Germânica.
+                  </p>
+                  <span class="card-location">Bairro Velha • Blumenau</span>
+                </div>
+              </article>
+
+              <article class="carrossel-slide">
+                <div class="slide-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?auto=format&fit=crop&w=1200&q=80"
+                    alt="Museu e Rota da Cerveja em Blumenau"
+                    loading="lazy"
+                  >
+                  <span class="card-tag">Gastronomia</span>
+                </div>
+
+                <div class="slide-content">
+                  <span class="slide-numero">04</span>
+                  <h3>Museu e Rota da Cerveja</h3>
+                  <p>
+                    A cidade oferece experiências ligadas à tradição
+                    cervejeira, museu temático e gastronomia regional.
+                  </p>
+                  <span class="card-location">Centro &amp; Região • Blumenau</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="carrossel-dots" aria-label="Selecionar slide">
+            <button type="button" class="dot ativo" aria-label="Ir para slide 1"></button>
+            <button type="button" class="dot" aria-label="Ir para slide 2"></button>
+            <button type="button" class="dot" aria-label="Ir para slide 3"></button>
+            <button type="button" class="dot" aria-label="Ir para slide 4"></button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAIXA EDITORIAL -->
+
+    <section class="manifesto">
+      <div class="container manifesto__inner">
+        <span class="eyebrow">Arquitetura &amp; Praticidade</span>
+        <h2>Tudo foi pensado para você.</h2>
+        <p>
+          Um espaço para viver com conforto, praticidade e tranquilidade.
+        </p>
+      </div>
+    </section>
+
+    <!-- UNIDADES DISPONÍVEIS (MUDANÇA DE EIXO — SCROLL HORIZONTAL) -->
+
+    <section
+      class="unidades horizontal-section"
+      id="unidades"
+      aria-label="Kitnets disponíveis em Blumenau"
+    >
+      <div class="horizontal-sticky">
+        <div class="horizontal-track" id="horizontalTrack">
+
+          <header class="secao-header horizontal-intro">
+            <span class="eyebrow">
+              Martin Martin Moradias · Blumenau, SC
+            </span>
+
+            <h2 class="secao-titulo">
+              Seu novo lar,<br>
+              <em>do seu jeito.</em>
+            </h2>
+
+            <p class="secao-subtitulo">
+              Kitnets prontas para morar, com contrato simples
+              e atendimento direto. Continue rolando para explorar as unidades.
+            </p>
+          </header>
+
+          <a class="card" href="#cadastro">
+            <div class="card__media">
+              <img
+                class="card__img"
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+                alt="Interior ilustrativo da Kitnet Garcia mobiliada"
+                loading="lazy"
+              >
+              <span class="card__tag">01 / Kitnet mobiliada</span>
+            </div>
+
+            <div class="card__info">
+              <div class="card__topo">
+                <h3 class="card__name">Kitnet Garcia</h3>
+                <span class="card__place">Garcia, Blumenau – SC</span>
+              </div>
+
+              <div class="card__price">
+                <span>R$ 1.450 <small>/ mês</small></span>
+                <span class="card__cta">Consultar →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="card" href="#cadastro">
+            <div class="card__media">
+              <img
+                class="card__img"
+                src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+                alt="Interior ilustrativo da Kitnet Velha moderna e iluminada"
+                loading="lazy"
+              >
+              <span class="card__tag">02 / Kitnet nova</span>
+            </div>
+
+            <div class="card__info">
+              <div class="card__topo">
+                <h3 class="card__name">Kitnet Velha</h3>
+                <span class="card__place">Velha, Blumenau – SC</span>
+              </div>
+
+              <div class="card__price">
+                <span>R$ 1.600 <small>/ mês</small></span>
+                <span class="card__cta">Consultar →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="card" href="#cadastro">
+            <div class="card__media">
+              <img
+                class="card__img"
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+                alt="Interior ilustrativo da Kitnet Itoupava contemporânea"
+                loading="lazy"
+              >
+              <span class="card__tag">03 / Próx. à FURB</span>
+            </div>
+
+            <div class="card__info">
+              <div class="card__topo">
+                <h3 class="card__name">Kitnet Itoupava</h3>
+                <span class="card__place">Itoupava Seca, Blumenau – SC</span>
+              </div>
+
+              <div class="card__price">
+                <span>R$ 1.350 <small>/ mês</small></span>
+                <span class="card__cta">Consultar →</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="card" href="#cadastro">
+            <div class="card__media">
+              <img
+                class="card__img"
+                src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80"
+                alt="Interior ilustrativo da Kitnet Centro moderna"
+                loading="lazy"
+              >
+              <span class="card__tag">04 / Área central</span>
+            </div>
+
+            <div class="card__info">
+              <div class="card__topo">
+                <h3 class="card__name">Kitnet Centro</h3>
+                <span class="card__place">Centro, Blumenau – SC</span>
+              </div>
+
+              <div class="card__price">
+                <span>R$ 1.750 <small>/ mês</small></span>
+                <span class="card__cta">Consultar →</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <div class="horizontal-progress" aria-hidden="true">
+          <span class="horizontal-progress__label">Role para explorar →</span>
+          <div class="horizontal-progress__bar">
+            <div class="horizontal-progress__fill" id="horizontalFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FORMULÁRIO DE CONTATO
+       ===================================================== -->
+
+  <footer class="footer-cadastro-kitnets" id="cadastro">
+    <div class="cadastro-container">
+
+      <div class="cadastro-imagem">
+        <img
+          src="IMG/watermarked_img_10000149147149898326.jpg"
+          alt="Interior de kitnet moderna em Blumenau"
+          loading="lazy"
+        >
+
+        <div class="imagem-legenda">
+          <span>Unidade Decorada</span>
+          <span>Blumenau • SC</span>
+        </div>
+      </div>
+
+      <div class="cadastro-formulario">
+        <span class="eyebrow">Atendimento Direto</span>
+
+        <h2>
+          Encontre sua kitnet ideal<br>
+          em Blumenau
+        </h2>
+
+        <div class="divisor"></div>
+
+        <form action="#" method="POST">
+          <div class="campo-grupo">
+            <label for="nome">Nome *</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autocomplete="given-name"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="sobrenome">Sobrenome *</label>
+            <input
+              type="text"
+              id="sobrenome"
+              name="sobrenome"
+              autocomplete="family-name"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="whatsapp">WhatsApp (com DDD) *</label>
+            <input
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              placeholder="(47) 99999-9999"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="email">E-mail *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="campo-checkbox">
+            <input
+              type="checkbox"
+              id="lgpd"
+              name="lgpd"
+              required
+            >
+            <label for="lgpd">
+              Concordo em receber disponibilidades e valores
+              de locação e entendo que posso cancelar a inscrição
+              a qualquer momento.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-principal">
+            SOLICITAR CONTATO
+          </button>
+        </form>
+
+        <a
+          href="catalogo-kitnets.pdf"
+          download
+          class="btn-secundario"
+        >
+          <span class="btn-texto">BAIXAR TABELA E PLANTAS</span>
+          <span class="btn-icone" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="rodape-base">
+      <span>MARTIN MARTIN MORADIAS</span>
+      <span>Blumenau • Santa Catarina</span>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+
 </body>
- 
 </html>
- 

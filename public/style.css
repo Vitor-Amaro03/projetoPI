@@ -1,0 +1,1046 @@
+/* =====================================================
+   MARTIN MARTIN MORADIAS — ESTÉTICA EDITORIAL MINIMALISTA
+   ===================================================== */
+
+:root {
+  --bg: #eee8de;
+  --surface: #f7f3eb;
+  --surface-alt: #e7dfd3;
+  --ink: #2c2520;
+  --ink-soft: #786b5e;
+  --accent: #a18162;
+  --accent-hover: #7f6247;
+  --btn-ink: #ffffff;
+  --line: rgba(64, 53, 45, 0.14);
+  --input-bg: #fffefa;
+  --placeholder: #aaa095;
+  --topbar-bg: rgba(238, 232, 222, 0.92);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+button,
+.card,
+.topbar {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* =====================================================
+   ANIMAÇÕES DE ENTRADA E SCROLL
+   ===================================================== */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__eyebrow {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero__title {
+  animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero__subtitle {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+}
+
+.hero__actions {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__title,
+  .hero__subtitle,
+  .hero__actions {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =====================================================
+   BARRA SUPERIOR
+   ===================================================== */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  color: #f7f3eb;
+  border-bottom: 1px solid rgba(247, 243, 235, 0.16);
+}
+
+.topbar.is-scrolled {
+  padding: 15px 5%;
+  background: var(--topbar-bg);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.topbar__brand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.topbar__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.topbar__links a {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.topbar__links a:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.theme-btn {
+  padding: 8px 16px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-ink);
+}
+
+/* =====================================================
+   HERO ARQUITETÔNICO
+   ===================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 5% 76px;
+  overflow: hidden;
+  background: #3d332d;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.02);
+  z-index: 0;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(28, 22, 18, 0.8) 0%,
+    rgba(28, 22, 18, 0.28) 50%,
+    rgba(28, 22, 18, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #f7f3eb;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #dfd0be;
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(40px, 6.5vw, 82px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero__subtitle {
+  margin-top: 20px;
+  font-size: clamp(13px, 1.4vw, 15px);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(247, 243, 235, 0.85);
+}
+
+.hero__actions {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(247, 243, 235, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  background: var(--accent);
+  color: var(--btn-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent);
+}
+
+.hero__button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.hero__link {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 235, 0.85);
+}
+
+.hero__link:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   CABEÇALHO DE SEÇÕES
+   ===================================================== */
+
+.secao-header {
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.secao-titulo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.secao-titulo em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.secao-subtitulo {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* =====================================================
+   BLUMENAU — CARROSSEL EDITORIAL
+   ===================================================== */
+
+.blumenau-section {
+  background: var(--bg);
+  padding: 112px 0;
+}
+
+.blumenau-topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 44px;
+}
+
+.blumenau-topo .secao-header {
+  margin-bottom: 0;
+}
+
+.carrossel-controles {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.carrossel-contador {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}
+
+.carrossel-setas {
+  display: flex;
+  gap: 10px;
+}
+
+.carrossel-btn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.carrossel-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-ink);
+}
+
+.carrossel-viewport {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.carrossel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carrossel-slide {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.slide-media {
+  position: relative;
+  min-height: 460px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86);
+  transition: transform 0.7s ease;
+}
+
+.carrossel-slide:hover .slide-media img {
+  transform: scale(1.03);
+}
+
+.card-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 7px 12px;
+  background: rgba(247, 243, 235, 0.94);
+  color: #2c2520;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.slide-content {
+  padding: clamp(32px, 4.5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+}
+
+.slide-numero {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.slide-content h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.slide-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+}
+
+.card-location {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.carrossel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.carrossel-dots .dot {
+  width: 34px;
+  height: 2px;
+  border: 0;
+  background: var(--line);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.carrossel-dots .dot.ativo {
+  width: 60px;
+  background: var(--accent);
+}
+
+/* =====================================================
+   FAIXA EDITORIAL
+   ===================================================== */
+
+.manifesto {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 92px 0;
+  text-align: center;
+}
+
+.manifesto__inner {
+  max-width: 720px;
+}
+
+.manifesto h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.manifesto p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+/* =====================================================
+   UNIDADES — MUDANÇA DE EIXO (SCROLL HORIZONTAL)
+   ===================================================== */
+
+.unidades.horizontal-section {
+  position: relative;
+  background: var(--bg);
+}
+
+.horizontal-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 78px;
+  padding-bottom: 52px;
+}
+
+.horizontal-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 10vw 0 6vw;
+  width: max-content;
+  will-change: transform;
+}
+
+.horizontal-intro {
+  flex: 0 0 clamp(300px, 32vw, 440px);
+  margin-bottom: 0;
+  padding-right: 16px;
+}
+
+.horizontal-track .card {
+  flex: 0 0 clamp(300px, 28vw, 400px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(34, 26, 22, 0.14);
+}
+
+.card__media {
+  position: relative;
+  height: clamp(230px, 44vh, 380px);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86);
+  transition: transform 0.6s ease;
+}
+
+.card:hover .card__img {
+  transform: scale(1.04);
+}
+
+.card__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 7px 12px;
+  background: rgba(247, 243, 235, 0.94);
+  color: #2c2520;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card__info {
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.card__name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.card__place {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.card__price {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.card__price small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.card__cta {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.horizontal-progress {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.horizontal-progress__label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.horizontal-progress__bar {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.horizontal-progress__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* =====================================================
+   FORMULÁRIO DE CONTATO
+   ===================================================== */
+
+.footer-cadastro-kitnets {
+  background: var(--bg);
+  padding: 64px 5% 48px;
+}
+
+.cadastro-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 60px rgba(34, 26, 22, 0.12);
+}
+
+.cadastro-imagem {
+  position: relative;
+  min-height: 640px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.cadastro-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82);
+}
+
+.imagem-legenda {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  color: #f7f3eb;
+  background: linear-gradient(to top, rgba(24, 19, 15, 0.65), transparent);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 26px;
+}
+
+.cadastro-formulario {
+  background: var(--surface);
+  padding: clamp(36px, 5vw, 72px);
+}
+
+.cadastro-formulario h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.divisor {
+  width: 34px;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 30px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.campo-grupo label {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+}
+
+.campo-grupo input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--ink);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.campo-grupo input:focus {
+  border-color: var(--accent);
+}
+
+.campo-grupo input::placeholder {
+  color: var(--placeholder);
+}
+
+.campo-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 26px;
+}
+
+.campo-checkbox input {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.campo-checkbox label {
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.btn-principal {
+  width: 100%;
+  min-height: 48px;
+  background: var(--accent);
+  color: var(--btn-ink);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+.btn-principal:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secundario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  margin-top: 22px;
+}
+
+.btn-secundario:hover {
+  border-color: var(--accent);
+}
+
+.btn-texto {
+  padding: 15px 18px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.btn-icone {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  background: var(--accent);
+  color: var(--btn-ink);
+  font-size: 14px;
+}
+
+.form-status {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--accent);
+  min-height: 18px;
+}
+
+.rodape-base {
+  max-width: 1200px;
+  margin: 42px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* =====================================================
+   MODO ESCURO — MARROM SUAVE (#68574D)
+   ===================================================== */
+
+:root[data-theme="dark"] {
+  --bg: #68574d;
+  --surface: #58483f;
+  --surface-alt: #4c3e36;
+  --ink: #f5f0e8;
+  --ink-soft: #dfd5c9;
+  --accent: #dfc5a7;
+  --accent-hover: #cfb08d;
+  --btn-ink: #2c2520;
+  --line: rgba(245, 240, 232, 0.2);
+  --input-bg: #4f4139;
+  --placeholder: #c4b7aa;
+  --topbar-bg: rgba(104, 87, 77, 0.94);
+}
+
+:root[data-theme="dark"] .card__tag,
+:root[data-theme="dark"] .card-tag {
+  background: rgba(76, 62, 54, 0.92);
+  color: #f5f0e8;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 850px) {
+  .topbar__links {
+    display: none;
+  }
+
+  .blumenau-topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .carrossel-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .slide-media {
+    min-height: 280px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .slide-content {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* No celular/tablet, volta para o fluxo vertical natural */
+  .unidades.horizontal-section {
+    height: auto !important;
+    padding: 76px 0;
+  }
+
+  .horizontal-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .horizontal-track {
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 5%;
+    gap: 24px;
+    transform: none !important;
+  }
+
+  .horizontal-intro {
+    flex: none;
+    padding-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .horizontal-track .card {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card__media {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .horizontal-progress {
+    display: none;
+  }
+
+  .cadastro-container {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .cadastro-imagem {
+    min-height: 340px;
+  }
+
+  .cadastro-formulario {
+    padding: 38px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 110px 5% 52px;
+  }
+
+  .blumenau-section {
+    padding: 76px 0;
+  }
+
+  .rodape-base {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
