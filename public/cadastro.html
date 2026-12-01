@@ -1,39 +1,187 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#eee8de">
+  <meta name="description" content="Crie sua conta na M&M Moradias — Kitnets em Blumenau, Santa Catarina.">
+
+  <title>Cadastro | M&M MORADIAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/cadastro.css">
 </head>
 
-<body>
-    <header>
+<body class="pagina-auth pagina-cadastro">
 
-    </header>
-    <section>
+  <!-- NAVEGAÇÃO SUPERIOR MINIMALISTA -->
+  <nav class="topbar" id="topbar" aria-label="Navegação principal">
+    <a href="./index.html" class="topbar__brand">MARTIN MARTIN</a>
+
+    <div class="topbar__links">
+      <a href="./index.html#blumenau">Blumenau</a>
+      <a href="./index.html#unidades">Unidades</a>
+      <a href="./login.html">Entrar</a>
+    </div>
+
+    <button
+      class="theme-btn"
+      id="themeBtn"
+      type="button"
+      aria-label="Alternar tema claro e escuro"
+    >
+      Escuro
+    </button>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL DIVIDIDA -->
+  <main class="auth-main">
+    <section class="cadastro-container auth-container">
+
+      <!-- Coluna Esquerda: Vídeo arquitetônico e marca do Hero -->
+      <div class="cadastro-imagem auth-midia">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="img/capa.jpg"
+        >
+          <source src="video/gemini_generated_video_a98828e1.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero__overlay"></div>
+
+        <div class="auth-brand">
+          <span class="auth-brand__eyebrow">Blumenau • Santa Catarina</span>
+          <h1 class="auth-brand__title">
+            MARTIN &amp; MARTIN<br>MORADIAS
+          </h1>
+          <p class="auth-brand__subtitle">
+            Kitnets para alugar em Santa Catarina
+          </p>
+        </div>
+
+        <div class="imagem-legenda auth-legenda">
+          <span>Novo Cadastro</span>
+          <span>Blumenau • SC</span>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Formulário ligado ao POST /api/clientes -->
+      <div class="cadastro-formulario auth-formulario cadastro-formulario--compacto">
+        <a href="./index.html" class="auth-voltar">← Voltar para a Home</a>
+
+        <span class="eyebrow">Área do Cliente</span>
+
+        <h2>
+          Crie sua conta,<br>
+          <em>seu novo lar começa aqui.</em>
+        </h2>
+
+        <div class="divisor"></div>
+
         <form id="form-cadastro">
-            <input type="text" id="cad-nome" placeholder="Nome completo" maxlength="100" required>
-            <input type="text" id="cad-cpf" placeholder="CPF (000.000.000-00)" maxlength="14" required>
-            <input type="email" id="cad-email" placeholder="E-mail" maxlength="100" required>
-            <input type="tel" id="cad-telefone" placeholder="Telefone ((48) 99999-9999)" maxlength="15" required>
-            <input type="password" id="cad-senha" placeholder="Senha" required>
-            <button type="submit">Cadastrar</button>
-            <p id="mensagem-cadastro"></p>
+          <div class="campo-grupo">
+            <label for="cad-nome">Nome completo *</label>
+            <input
+              type="text"
+              id="cad-nome"
+              name="nome_completo"
+              placeholder="Digite seu nome completo"
+              maxlength="100"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="cadastro-row">
+            <div class="campo-grupo">
+              <label for="cad-cpf">CPF *</label>
+              <input
+                type="text"
+                id="cad-cpf"
+                name="CPF"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                inputmode="numeric"
+                required
+              >
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cad-telefone">WhatsApp / Telefone *</label>
+              <input
+                type="tel"
+                id="cad-telefone"
+                name="telefone"
+                placeholder="(47) 99999-9999"
+                maxlength="15"
+                autocomplete="tel"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cad-email">E-mail *</label>
+            <input
+              type="email"
+              id="cad-email"
+              name="email"
+              placeholder="seuemail@exemplo.com"
+              maxlength="100"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cad-senha">Senha *</label>
+            <input
+              type="password"
+              id="cad-senha"
+              name="senha"
+              placeholder="Crie uma senha"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <p id="mensagem-cadastro" class="auth-feedback" aria-live="polite"></p>
+
+          <button type="submit" class="btn-principal">
+            CRIAR CONTA
+          </button>
         </form>
 
-        <script src="script.js"></script>
+        <div class="auth-rodape">
+          <p class="auth-rodape__texto">Já possui uma conta cadastrada?</p>
+          <a href="./login.html" class="btn-secundario auth-btn-secundario">
+            <span class="btn-texto">ENTRAR NA MINHA CONTA</span>
+            <span class="btn-icone" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
     </section>
-    <main>
-        <section>
+  </main>
 
-        </section>
-    </main>
-    <footer>
+  <footer class="rodape-base auth-footer">
+    <span>MARTIN MARTIN MORADIAS</span>
+    <span>Blumenau • Santa Catarina</span>
+  </footer>
 
-    </footer>
-    <script src="script.js"></script>
+  <script src="./cadastro.js" defer></script>
+
 </body>
-
 </html>

@@ -1,0 +1,57 @@
+/* =====================================================
+   AJUSTES ESPECÍFICOS — M&M MORADIAS (CADASTRO)
+   ===================================================== */
+
+/* Garante que a topbar nunca sobreponha o card */
+body.pagina-cadastro #topbar.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.pagina-cadastro .cadastro-formulario--compacto {
+  padding: 40px 52px;
+}
+
+.pagina-cadastro .cadastro-formulario--compacto .auth-voltar {
+  margin-bottom: 18px;
+}
+
+.pagina-cadastro .cadastro-formulario--compacto .divisor {
+  margin-bottom: 22px;
+}
+
+.pagina-cadastro .cadastro-formulario--compacto .campo-grupo {
+  margin-bottom: 14px;
+}
+
+/* CPF e Telefone lado a lado */
+.cadastro-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Feedback de sucesso (claro e escuro) */
+.auth-feedback--sucesso {
+  color: #2f5d3a;
+}
+
+.pagina-auth.dark .auth-feedback--sucesso,
+.pagina-auth.dark-mode .auth-feedback--sucesso,
+[data-theme="dark"] .pagina-auth .auth-feedback--sucesso {
+  color: #bde6c7;
+}
+
+@media (max-width: 850px) {
+  .pagina-cadastro .cadastro-formulario--compacto {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cadastro-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
