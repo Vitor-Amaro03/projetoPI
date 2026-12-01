@@ -378,3 +378,56 @@ async function carregarKitnetsHome() {
 }
 
 document.addEventListener('DOMContentLoaded', carregarKitnetsHome);
+
+// === ESTADO DE LOGIN NA TOPBAR DA HOME ===
+function atualizarTopbarUsuario() {
+  const authContainer = document.getElementById('topbarAuth');
+  if (!authContainer) return;
+
+  const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
+  const tipoUsuario = sessionStorage.getItem('tipoUsuario');
+
+  if (!usuarioSalvo) {
+    authContainer.innerHTML = `
+      <a href="./login.html" class="topbar__auth-link">Entrar</a>
+      <a href="./cadastro.html" class="topbar__auth-btn">Cadastrar</a>
+    `;
+    return;
+  }
+
+  let usuario = null;
+  try {
+    usuario = JSON.parse(usuarioSalvo);
+  } catch {
+    sessionStorage.clear();
+    return atualizarTopbarUsuario();
+  }
+
+  const primeiroNome = String(usuario?.nome || 'Usuário')
+    .trim()
+    .split(/\s+/)[0]
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const linkAdmin =
+    tipoUsuario === 'admin'
+      ? '<a href="./admin.html" class="topbar__auth-link">Painel Admin</a>'
+      : '';
+
+  authContainer.innerHTML = `
+    <span class="topbar__user">Olá, ${primeiroNome}</span>
+    ${linkAdmin}
+    <button type="button" id="btnSairHome" class="topbar__auth-btn">Sair</button>
+  `;
+
+  const btnSairHome = document.getElementById('btnSairHome');
+  if (btnSairHome) {
+    btnSairHome.addEventListener('click', () => {
+      sessionStorage.clear();
+      atualizarTopbarUsuario();
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', atualizarTopbarUsuario);

@@ -1044,3 +1044,70 @@ button,
     text-align: center;
   }
 }
+
+/* =====================================================
+   ÁREA DE AUTENTICAÇÃO NA TOPBAR (HOME)
+   ===================================================== */
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar__auth-link,
+.topbar__user {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.88;
+  transition: opacity 0.25s ease;
+}
+
+.topbar__auth-link:hover {
+  opacity: 1;
+}
+
+.topbar__auth-btn {
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.topbar__auth-btn:hover {
+  background-color: rgba(156, 122, 91, 0.2);
+}
+
+@media (max-width: 760px) {
+  .topbar__user {
+    display: none;
+  }
+
+  .topbar__actions,
+  .topbar__auth {
+    gap: 8px;
+  }
+
+  .topbar__auth-btn {
+    padding: 7px 10px;
+    font-size: 0.64rem;
+  }
+}
