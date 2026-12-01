@@ -3,48 +3,212 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Painel Administrativo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#eee8de">
+    <meta name="description" content="Painel administrativo da M&M Moradias — Gestão de kitnets em Blumenau, SC.">
+
+    <title>Painel Admin | M&M MORADIAS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 
-<body>
-    <h1 id="boas-vindas">Painel Administrativo</h1>
-    <button id="btn-sair">Sair</button>
+<body class="pagina-admin">
 
-    <script>
-        const usuario = JSON.parse(sessionStorage.getItem('usuarioLogado'));
-        const tipo = sessionStorage.getItem('tipoUsuario');
+    <!-- NAVEGAÇÃO SUPERIOR MINIMALISTA (STICKY, SEM SOBREPOR CONTEÚDO) -->
+    <nav class="topbar" id="topbar" aria-label="Navegação administrativa">
+        <a href="index.html" class="topbar__brand">MARTIN & MARTIN</a>
 
-        if (!usuario || tipo !== 'admin') {
-            window.location.href = '/login.html';
-        } else {
-            document.getElementById('boas-vindas').textContent = `Bem-vindo, ${usuario.nome}!`;
-        }
+        <div class="topbar__links">
+            <a href="#unidades-admin">Unidades</a>
+            <a href="#secao-formulario">Cadastrar</a>
+            <a href="index.html">Ver Site</a>
+        </div>
 
-        document.getElementById('btn-sair').addEventListener('click', () => {
-            sessionStorage.clear();
-            window.location.href = '/login.html';
-        });
-    </script>
+        <div class="topbar__controls">
+            <span class="topbar__user" id="admin-boas-vindas">Admin</span>
 
-    <h2>Cadastrar Nova Kitnet</h2>
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
+                Escuro
+            </button>
 
-    <form id="form-kitnet">
-        <input type="text" id="kit-endereco" placeholder="Endereço (Rua/Av.)" maxlength="100" required>
-        <input type="text" id="kit-bairro" placeholder="Bairro" maxlength="50" required>
-        <input type="number" id="kit-numero" placeholder="Número" required>
-        <input type="number" id="kit-valor" placeholder="Valor do aluguel (ex: 1200.00)" step="0.01" min="0" required>
+            <button class="theme-btn theme-btn--sair" id="btn-sair" type="button">
+                Sair
+            </button>
+        </div>
+    </nav>
 
-        <select id="kit-disponibilidade" required>
-            <option value="Disponível">Disponível</option>
-            <option value="Indisponível">Indisponível</option>
-            <option value="Manutenção">Manutenção</option>
-        </select>
+    <!-- HERO COMPACTO COM VÍDEO ARQUITETÔNICO -->
+    <header class="cabecalho">
+        <section class="hero hero--admin">
+            <video class="hero__video" autoplay muted loop playsinline preload="auto">
+                <source src="video/gemini_generated_video_a98828e1.mp4" type="video/mp4">
+            </video>
 
-        <button type="submit">Cadastrar Kitnet</button>
-        <p id="mensagem-kitnet"></p>
-    </form>
+            <div class="hero__overlay"></div>
 
-    <script src="script.js"></script>
+            <div class="hero__content hero__content--admin">
+                <span class="hero__eyebrow">Gestão Interna • Blumenau, SC</span>
+
+                <h1 class="hero__title hero__title--admin">
+                    PAINEL<br>ADMINISTRATIVO
+                </h1>
+
+                <p class="hero__subtitle hero__subtitle--admin">
+                    Cadastre, atualize e gerencie suas kitnets em tempo real
+                </p>
+
+                <div class="hero__actions hero__actions--admin">
+                    <a class="hero__button hero__button--admin" href="#secao-formulario">
+                        + Cadastrar nova kitnet
+                    </a>
+
+                    <a class="hero__link hero__link--admin" href="#unidades-admin">
+                        Ver unidades ↓
+                    </a>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- LISTAGEM E INDICADORES DE UNIDADES -->
+        <section class="admin-section" id="unidades-admin">
+            <div class="admin-container">
+
+                <header class="admin-header">
+                    <span class="eyebrow">Martin Martin Moradias • Portfólio</span>
+                    <h2 class="secao-titulo">
+                        Unidades cadastradas,<br>
+                        <em>controle total.</em>
+                    </h2>
+                    <p class="secao-subtitulo">
+                        Acompanhe a disponibilidade, ajuste valores de locação ou remova imóveis diretamente no banco de
+                        dados.
+                    </p>
+                </header>
+
+                <!-- Indicadores rápidos -->
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <span class="admin-stat-label">Total de unidades</span>
+                        <strong class="admin-stat-value" id="stat-total">0</strong>
+                    </div>
+                    <div class="admin-stat-card">
+                        <span class="admin-stat-label">Disponíveis</span>
+                        <strong class="admin-stat-value" id="stat-disponiveis">0</strong>
+                    </div>
+                    <div class="admin-stat-card">
+                        <span class="admin-stat-label">Indisponíveis / Manutenção</span>
+                        <strong class="admin-stat-value" id="stat-indisponiveis">0</strong>
+                    </div>
+                </div>
+
+                <p id="mensagem-lista" class="admin-feedback" aria-live="polite"></p>
+
+                <!-- Cards carregados via GET /api/kitnets -->
+                <div class="admin-grid" id="admin-lista-kitnets"></div>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO EDITORIAL DIVIDIDO (POST / PUT) -->
+        <section class="admin-form-section" id="secao-formulario">
+            <div class="cadastro-container admin-form-container">
+
+                <div class="cadastro-imagem admin-form-imagem">
+                    <img src="IMG/watermarked_img_10000149147149898326.jpg" alt="Interior de kitnet moderna em Blumenau"
+                        loading="lazy">
+                    <div class="imagem-legenda">
+                        <span>Gestão de Unidades</span>
+                        <span>Blumenau • SC</span>
+                    </div>
+                </div>
+
+                <div class="cadastro-formulario admin-formulario">
+                    <span class="eyebrow">Cadastro &amp; Edição</span>
+
+                    <h2 id="form-titulo">
+                        Cadastrar nova<br>
+                        <em>kitnet</em>
+                    </h2>
+
+                    <div class="divisor"></div>
+
+                    <form id="admin-form-kitnet">
+                        <div class="campo-grupo">
+                            <label for="kit-endereco">Endereço (Rua / Av.) *</label>
+                            <input type="text" id="kit-endereco" placeholder="Ex: Rua XV de Novembro" maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="campo-grupo">
+                                <label for="kit-bairro">Bairro *</label>
+                                <input type="text" id="kit-bairro" placeholder="Ex: Velha" maxlength="50" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="kit-numero">Número *</label>
+                                <input type="number" id="kit-numero" placeholder="Ex: 245" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="campo-grupo">
+                                <label for="kit-valor">Valor do aluguel (R$) *</label>
+                                <input type="number" id="kit-valor" placeholder="Ex: 1450.00" step="0.01" min="0"
+                                    required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="kit-disponibilidade">Disponibilidade *</label>
+                                <select id="kit-disponibilidade" required>
+                                    <option value="Disponível">Disponível</option>
+                                    <option value="Indisponível">Indisponível</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="kit-imagem">Foto da kitnet (JPG, PNG ou WebP)</label>
+                            <input type="file" id="kit-imagem" name="imagem" accept="image/*">
+                        </div>
+
+                        <p id="mensagem-kitnet" class="admin-feedback" aria-live="polite"></p>
+
+                        <button type="submit" id="btn-salvar-kitnet" class="btn-principal">
+                            CADASTRAR KITNET
+                        </button>
+
+                        <button type="button" id="btn-cancelar-edicao" class="btn-secundario admin-btn-cancelar" hidden>
+                            <span class="btn-texto">CANCELAR EDIÇÃO</span>
+                            <span class="btn-icone" aria-hidden="true">✕</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape-base admin-footer">
+        <span>MARTIN MARTIN MORADIAS</span>
+        <span>Blumenau • Santa Catarina</span>
+    </footer>
+
+    <script src="./admin.js" defer></script>
+
 </body>
 
 </html>

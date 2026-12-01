@@ -1,37 +1,142 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#eee8de">
+  <meta name="description" content="Acesse sua conta na M&M Moradias — Kitnets em Blumenau, Santa Catarina.">
+
+  <title>Entrar | M&M MORADIAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
 </head>
 
-<body>
-    <header>
+<body class="pagina-auth">
 
-    </header>
-    <section>
+  <!-- NAVEGAÇÃO SUPERIOR MINIMALISTA (IGUAL À NOVA HOME) -->
+  <nav class="topbar" id="topbar" aria-label="Navegação principal">
+    <a href="./index.html" class="topbar__brand">MARTIN MARTIN</a>
+
+    <div class="topbar__links">
+      <a href="./index.html#blumenau">Blumenau</a>
+      <a href="./index.html#unidades">Unidades</a>
+      <a href="./cadastro.html">Cadastro</a>
+    </div>
+
+    <button
+      class="theme-btn"
+      id="themeBtn"
+      type="button"
+      aria-label="Alternar tema claro e escuro"
+    >
+      Escuro
+    </button>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL DIVIDIDA -->
+  <main class="auth-main">
+    <section class="cadastro-container auth-container">
+
+      <!-- Coluna Esquerda: Vídeo arquitetônico e marca do Hero -->
+      <div class="cadastro-imagem auth-midia">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto">
+          <source src="video/gemini_generated_video_a98828e1.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero__overlay"></div>
+
+        <div class="auth-brand">
+          <span class="auth-brand__eyebrow">Blumenau • Santa Catarina</span>
+          <h1 class="auth-brand__title">
+            MARTIN &amp; MARTIN<br>MORADIAS
+          </h1>
+          <p class="auth-brand__subtitle">
+            Kitnets para alugar em Santa Catarina
+          </p>
+        </div>
+
+        <div class="imagem-legenda auth-legenda">
+          <span>Acesso Exclusivo</span>
+          <span>Blumenau • SC</span>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Formulário editorial -->
+      <div class="cadastro-formulario auth-formulario">
+        <a href="./index.html" class="auth-voltar">← Voltar para a Home</a>
+
+        <span class="eyebrow">Área de Acesso</span>
+
+        <h2>
+          Entre na sua conta,<br>
+          <em>bem-vindo de volta.</em>
+        </h2>
+
+        <div class="divisor"></div>
+
         <form id="form-login">
-            <input type="email" id="login-email" placeholder="E-mail" required>
-            <input type="password" id="login-senha" placeholder="Senha" required>
-            <button type="submit">Entrar</button>
-            <p id="mensagem-login"></p>
+          <div class="campo-grupo">
+            <label for="login-email">E-mail *</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="login-senha">Senha *</label>
+            <input
+              type="password"
+              id="login-senha"
+              name="senha"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <p id="mensagem-login" class="auth-feedback" aria-live="polite"></p>
+
+          <button type="submit" class="btn-principal">
+            ENTRAR
+          </button>
         </form>
-        <button><a href="cadastro.html">Não tenho conta, criar uma</a></button>
 
-        <script src="script.js"></script>
+        <div class="auth-rodape">
+          <p class="auth-rodape__texto">Ainda não possui uma conta?</p>
+          <a href="./cadastro.html" class="btn-secundario auth-btn-secundario">
+            <span class="btn-texto">CRIAR CONTA DE CLIENTE</span>
+            <span class="btn-icone" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
     </section>
-    <main>
-        <section>
+  </main>
 
-        </section>
-    </main>
-    <footer>
+  <footer class="rodape-base auth-footer">
+    <span>MARTIN MARTIN MORADIAS</span>
+    <span>Blumenau • Santa Catarina</span>
+  </footer>
 
-    </footer>
-    <script src="script.js"></script>
+  <script src="./login.js" defer></script>
+
 </body>
-
 </html>

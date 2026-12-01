@@ -21,7 +21,8 @@ create table tb_kitnets(
     bairro varchar(50) not null,
     numero int not null,
     valor_aluguel decimal(10,2) not null,
-    disponibilidade varchar(20) not null
+    disponibilidade varchar(20) not null,
+    imagem VARCHAR(255) NULL
 );
 create table tb_reservas(
     id_reserva int primary key auto_increment,
@@ -54,4 +55,4 @@ insert into tb_admin (id_adm, nome, CPF, email, senha) values
 (1, 'Thais Martin Martin', '442.340.498-22', 'thaismmartin@gmail.com', '140877'),
 (2, 'Vitor Martin Amaro', '442.340.498-24', 'vitor.mamaro@outlook.com', '140872');
 use db_memMoradias;
-select * from tb_admin;
+select * from tb_admin; 

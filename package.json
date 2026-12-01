@@ -20,6 +20,7 @@
   "homepage": "https://github.com/Vitor-Amaro03/projetoPI#readme",
   "dependencies": {
     "express": "^5.3.0",
+    "multer": "^2.5.0",
     "mysql2": "^3.24.6"
   }
 }

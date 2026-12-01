@@ -283,3 +283,98 @@
     });
   }
 })();
+
+function escaparHtml(texto) {
+  return String(texto ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function carregarKitnetsHome() {
+  const track = document.getElementById('horizontalTrack');
+  if (!track) return;
+
+  // Remove cards antigos mantendo o cabeçalho .horizontal-intro intacto
+  track.querySelectorAll('.card, .card-aviso').forEach((el) => el.remove());
+
+  const imagensPadrao = [
+    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80'
+  ];
+
+  try {
+    const resposta = await fetch('/api/kitnets');
+    const kitnets = await resposta.json();
+
+    if (!resposta.ok || !Array.isArray(kitnets)) {
+      track.insertAdjacentHTML(
+        'beforeend',
+        '<p class="card-aviso">Não foi possível carregar as unidades no momento.</p>'
+      );
+      return;
+    }
+
+    if (kitnets.length === 0) {
+      track.insertAdjacentHTML(
+        'beforeend',
+        '<p class="card-aviso">Nenhuma kitnet disponível no momento.</p>'
+      );
+      return;
+    }
+
+    const cardsHtml = kitnets.map((kitnet, index) => {
+      const valorFormatado = Number(kitnet.valor_aluguel).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+
+      const numeroCard = String(index + 1).padStart(2, '0');
+      const imagem = kitnet.imagem || imagensPadrao[index % imagensPadrao.length];
+
+      return `
+        <a class="card" href="#cadastro">
+          <div class="card__media">
+            <img
+              class="card__img"
+              src="${escaparHtml(imagem)}"
+              alt="Kitnet no bairro ${escaparHtml(kitnet.bairro)}"
+              loading="lazy"
+            >
+            <span class="card__tag">${numeroCard} / ${escaparHtml(kitnet.disponibilidade)}</span>
+          </div>
+
+          <div class="card__info">
+            <div class="card__topo">
+              <h3 class="card__name">Kitnet ${escaparHtml(kitnet.bairro)}</h3>
+              <span class="card__place">${escaparHtml(kitnet.endereco)}, nº ${escaparHtml(kitnet.numero)} – Blumenau, SC</span>
+            </div>
+
+            <div class="card__price">
+              <span>${valorFormatado} <small>/ mês</small></span>
+              <span class="card__cta">Consultar →</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join('');
+
+    track.insertAdjacentHTML('beforeend', cardsHtml);
+
+    // Recalcula o tamanho da seção horizontal após inserir os cards
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+  } catch (erro) {
+    console.error('Erro ao carregar kitnets na home:', erro);
+    track.insertAdjacentHTML(
+      'beforeend',
+      '<p class="card-aviso">Erro de conexão com o servidor.</p>'
+    );
+  }
+}
+
+document.addEventListener('DOMContentLoaded', carregarKitnetsHome);
