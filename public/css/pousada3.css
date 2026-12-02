@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #eceae4; /* Creme Esbranquiçado / Off-White */
+  color: #484a4c;            /* Grafite Escuro / Preto Suave */
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* Barra superior */
+.topo {
+  background-color: #f6f4ef;
+  padding: 16px 24px;
+  border-bottom: 2px solid #cbb682; /* Bege Ouro Claro */
+}
+
+.topo a {
+  text-decoration: none;
+  color: #b7883e; /* Marrom Chocolate ao Leite */
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.topo a:hover {
+  text-decoration: underline;
+}
+
+/* Container central */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* Cabeçalho da Kitnet */
+.cabecalho {
+  margin-bottom: 24px;
+}
+
+.pousada-nome {
+  color: #b7883e; /* Marrom Chocolate ao Leite */
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.cabecalho h1 {
+  font-size: 28px;
+  color: #2b2c2e;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.detalhes {
+  font-size: 15px;
+  color: #666666;
+}
+
+/* Galeria de 3 fotos lado a lado */
+.fotos {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.fotos img {
+  width: 33.33%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbb682;
+  background-color: #dfd7c5;
+}
+
+/* Divisão entre Descrição (esquerda) e Reserva (direita) */
+.conteudo {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* Coluna de texto e lista */
+.descricao {
+  flex: 2;
+  background-color: #f7f5f0;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #cbb682;
+}
+
+.descricao h2 {
+  font-size: 20px;
+  color: #2b2c2e;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2dccd;
+}
+
+.descricao p {
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.descricao ul {
+  list-style-position: inside;
+  columns: 2;
+  font-size: 15px;
+}
+
+.descricao li {
+  margin-bottom: 8px;
+}
+
+/* Card lateral de reserva */
+.reserva {
+  flex: 1;
+  background-color: #f7f5f0;
+  padding: 24px;
+  border-radius: 8px;
+  border: 2px solid #cbb682; /* Bege Ouro Claro */
+}
+
+.preco {
+  font-size: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2dccd;
+}
+
+.preco strong {
+  font-size: 26px;
+  color: #b7883e; /* Marrom Chocolate ao Leite */
+}
+
+.reserva label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.reserva input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #cbb682;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #484a4c;
+}
+
+.reserva button {
+  width: 100%;
+  padding: 12px;
+  background-color: #b7883e; /* Marrom Chocolate ao Leite */
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reserva button:hover {
+  background-color: #9e7331;
+}
+
+/* Rodapé */
+.rodape {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  background-color: #f5d393; /* Bege Caramelo Tom Areia */
+  color: #484a4c;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Ajuste simples para telas de celular */
+@media (max-width: 700px) {
+  .fotos,
+  .conteudo {
+    flex-direction: column;
+  }
+
+  .fotos img {
+    width: 100%;
+  }
+
+  .descricao ul {
+    columns: 1;
+  }
+}
