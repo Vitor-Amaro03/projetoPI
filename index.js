@@ -6,11 +6,31 @@ import fs from "fs";
 import multer from "multer";
 import nodemailer from "nodemailer";
 import pool from "./server_conecta.js";
+import crypto from "crypto";
 
 const app = express();
 const port = process.env.PORT || 3000;
 const pastaPublic = path.join(import.meta.dirname, "public");
 const pastaUploads = path.join(pastaPublic, "uploads");
+
+// Armazena temporariamente os códigos de verificação dos admins
+const codigosAdmin = new Map();
+
+async function enviarCodigoAdmin({ nome, email, codigo }) {
+  return transporter.sendMail({
+    from: `"Martin Martin Moradias" <${process.env.SMTP_USER}>`,
+    to: email,
+    subject: "Código de acesso ao Painel Admin | Martin Martin Moradias",
+    html: `
+      <p>Olá, <strong>${nome}</strong>!</p>
+      <p>Use o código abaixo para confirmar seu acesso ao painel administrativo:</p>
+      <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; margin: 20px 0;">
+        ${codigo}
+      </p>
+      <p>Este código expira em <strong>5 minutos</strong>. Se você não tentou fazer login, ignore este e-mail.</p>
+    `,
+  });
+}
 
 // Garante que a pasta public/uploads exista automaticamente
 if (!fs.existsSync(pastaUploads)) {
@@ -57,7 +77,11 @@ async function enviarEmail({ nome, sobrenome, email }) {
 
 async function enviarWhatsApp({ nome, telefone }) {
   const response = await fetch(
-    `https://graph.facebook.com/v21.0/${process.env.WA_PHONE_NUMBER_ID}/messages`, { method: "POST", headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`,
+    `https://graph.facebook.com/v21.0/${process.env.WA_PHONE_NUMBER_ID}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.WA_TOKEN}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -93,7 +117,9 @@ app.post("/api/contato", async (req, res) => {
   const { nome, sobrenome, whatsapp, email, lgpd } = req.body || {};
 
   if (!nome || !sobrenome || !whatsapp || !email || !lgpd) {
-    return res.status(400).json({ erro: "Preencha todos os campos obrigatórios." });
+    return res
+      .status(400)
+      .json({ erro: "Preencha todos os campos obrigatórios." });
   }
 
   const digitos = String(whatsapp).replace(/\D/g, "");
@@ -101,11 +127,25 @@ app.post("/api/contato", async (req, res) => {
     return res.status(400).json({ erro: "Número de WhatsApp inválido." });
   }
 
-  const telefone = digitos.startsWith("55") ? digitos : `55${digitos}`;  try { await enviarEmail({ nome: nome.trim(), sobrenome: sobrenome.trim(), email: email.trim(), });  if (process.env.WA_TOKEN && process.env.WA_PHONE_NUMBER_ID) { await enviarWhatsApp({ nome: nome.trim(), telefone }); }  return res.json({ ok: true, mensagem: `Obrigado, ${nome.trim()}! Enviamos uma confirmação para o seu e-mail.`,
+  const telefone = digitos.startsWith("55") ? digitos : `55${digitos}`;
+  try {
+    await enviarEmail({
+      nome: nome.trim(),
+      sobrenome: sobrenome.trim(),
+      email: email.trim(),
+    });
+    if (process.env.WA_TOKEN && process.env.WA_PHONE_NUMBER_ID) {
+      await enviarWhatsApp({ nome: nome.trim(), telefone });
+    }
+    return res.json({
+      ok: true,
+      mensagem: `Obrigado, ${nome.trim()}! Enviamos uma confirmação para o seu e-mail.`,
     });
   } catch (err) {
     console.error("Erro ao enviar contato:", err);
-    return res.status(500).json({ erro: "Não foi possível enviar a confirmação agora." });
+    return res
+      .status(500)
+      .json({ erro: "Não foi possível enviar a confirmação agora." });
   }
 });
 
@@ -123,10 +163,77 @@ app.post("/api/login", async (req, res) => {
     );
 
     if (admins.length > 0) {
+      const admin = admins[0];
+      const chave = admin.email.trim().toLowerCase();
+      const codigo = String(crypto.randomInt(100000, 1000000));
+
+      codigosAdmin.set(chave, {
+        codigo,
+        usuario: admin,
+        expiraEm: Date.now() + 2 * 60 * 1000, // 2 minutos
+        tentativas: 0,
+      });
+
+      await enviarCodigoAdmin({
+        nome: admin.nome,
+        email: admin.email,
+        codigo,
+      });
+
+      //Verificação do código de acesso do admin
+      app.post("/api/login/verificar-codigo", (req, res) => {
+        const { email, codigo } = req.body || {};
+
+        if (!email || !codigo) {
+          return res.status(400).json({ erro: "Informe o e-mail e o código." });
+        }
+
+        const chave = String(email).trim().toLowerCase();
+        const registro = codigosAdmin.get(chave);
+
+        if (!registro) {
+          return res
+            .status(400)
+            .json({ erro: "Nenhum código pendente. Faça login novamente." });
+        }
+
+        if (Date.now() > registro.expiraEm) {
+          codigosAdmin.delete(chave);
+          return res
+            .status(400)
+            .json({
+              erro: "Código expirado. Faça login novamente para gerar outro.",
+            });
+        }
+
+        registro.tentativas += 1;
+        if (registro.tentativas > 5) {
+          codigosAdmin.delete(chave);
+          return res
+            .status(429)
+            .json({
+              erro: "Muitas tentativas incorretas. Faça login novamente.",
+            });
+        }
+
+        if (String(codigo).trim() !== registro.codigo) {
+          return res.status(401).json({ erro: "Código inválido." });
+        }
+
+        codigosAdmin.delete(chave);
+
+        return res.json({
+          mensagem: "Login realizado com sucesso!",
+          tipo: "admin",
+          usuario: registro.usuario,
+        });
+      });
+
       return res.json({
-        mensagem: "Login realizado com sucesso!",
+        requerCodigo: true,
         tipo: "admin",
-        usuario: admins[0],
+        email: admin.email,
+        mensagem: "Enviamos um código de 6 dígitos para o seu e-mail.",
       });
     }
 
