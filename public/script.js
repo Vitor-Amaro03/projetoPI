@@ -270,19 +270,51 @@
   const form = document.querySelector("#cadastro form");
 
   if (form) {
+    const submitBtn = form.querySelector(".btn-principal");
     const status = document.createElement("p");
     status.className = "form-status";
     status.setAttribute("aria-live", "polite");
     form.appendChild(status);
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nome = form.nome.value.trim();
-      status.textContent = `Obrigado, ${nome}! Recebemos seus dados e entraremos em contato em breve.`;
-      form.reset();
+
+      const payload = {
+        nome: form.nome.value.trim(),
+        sobrenome: form.sobrenome.value.trim(),
+        whatsapp: form.whatsapp.value.replace(/\D/g, ""),
+        email: form.email.value.trim(),
+        lgpd: form.lgpd.checked,
+      };
+
+      const textoOriginal = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ENVIANDO...";
+      status.textContent = "";
+
+      try {
+        const res = await fetch("http://localhost:3000/api/contato", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.erro || "Erro ao solicitar contato.");
+        }
+
+        status.textContent = data.mensagem;
+        form.reset();
+      } catch (err) {
+        status.textContent = err.message || "Erro de conexão com o servidor.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = textoOriginal;
+      }
     });
   }
-})();
 
 function escaparHtml(texto) {
   return String(texto ?? '')
@@ -430,4 +462,4 @@ function atualizarTopbarUsuario() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', atualizarTopbarUsuario);
+document.addEventListener('DOMContentLoaded', atualizarTopbarUsuario);})();

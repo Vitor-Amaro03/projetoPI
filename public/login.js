@@ -1,5 +1,3 @@
-// public/login.js
-
 // 1. Alternância de tema claro/escuro (#68574d)
 const themeBtn = document.getElementById('themeBtn');
 
