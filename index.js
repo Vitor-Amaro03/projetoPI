@@ -47,7 +47,7 @@ async function enviarEmail({ nome, sobrenome, email }) {
     to: email,
     subject: "Recebemos sua solicitação de contato | Martin Martin Moradias",
     html: `
-      <p>Olá, <strong>${nome}${sobrenome}</strong>!</p>
+      <p>Olá, <strong>${nome} ${sobrenome}</strong>!</p>
       <p>Recebemos seu cadastro em nosso site e nossa equipe já está separando as kitnets disponíveis em Blumenau para você.</p>
       <p>Em breve entraremos em contato.</p>
       <p>Atenciosamente,<br><strong>Martin Martin Moradias</strong></p>
