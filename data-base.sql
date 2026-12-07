@@ -54,6 +54,6 @@ create table tb_pagamentos(
 insert into tb_admin (id_adm, nome, CPF, email, senha) values
 (1, 'Thais Martin Martin', '442.340.498-22', 'thaismmartin@gmail.com', '140877'),
 (1, 'Melissa', '442.340.498-10', 'sonhosdamelmarques@gmail.com', '123456'),
-(2, 'Vitor Martin Amaro', '442.340.498-24', 'vitor.mamaro@outlook.com', '140872');
+(2, 'Vitor Martin Amaro', '442.340.498-24', 'vitor.mamaro@outlook.com', '140871');
 use db_memMoradias;
 select * from tb_admin; 
