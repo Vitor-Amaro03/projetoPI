@@ -825,61 +825,120 @@ app.put("/api/redefinir-senha/", async (req, res) => {
 });
 
 app.post("/api/reservas", async (req, res) => {
-  const { id, email, nome, telefone, kitnet, preco, entrada, saida } = req.body || {};
+  const { id, id_kitnet, email, nome, telefone, kitnet, entrada, saida } =
+    req.body || {};
 
   if (!email) {
     return res.status(401).json({ erro: "Faça login para solicitar uma reserva." });
+  }
+
+  if (!id_kitnet) {
+    return res.status(400).json({ erro: "Kitnet não identificada na página." });
   }
 
   if (!entrada || !saida) {
     return res.status(400).json({ erro: "Selecione as datas de entrada e saída." });
   }
 
-  if (saida <= entrada) {
-    return res.status(400).json({ erro: "A data de saída precisa ser posterior à data de entrada." });
+const [anoI, mesI, diaI] = String(entrada).split("-").map(Number);
+  const [anoF, mesF, diaF] = String(saida).split("-").map(Number);
+
+  const utcInicio = Date.UTC(anoI, mesI - 1, diaI);
+  const utcFim = Date.UTC(anoF, mesF - 1, diaF);
+
+  // Conta diárias/noites entre entrada e saída (ex.: 01/01 a 05/01 = 4 dias).
+  const dias = Math.round((utcFim - utcInicio) / (1000 * 60 * 60 * 24));
+
+  if (!Number.isFinite(dias) || dias <= 0) {
+    return res
+      .status(400)
+      .json({ erro: "A data de saída precisa ser posterior à data de entrada." });
   }
 
   try {
+    // 1. Busca o cliente na tb_clientes
     const [clientes] = await pool.query(
-      "SELECT nome_completo, CPF, email, telefone FROM tb_clientes WHERE id_cliente = ? OR LOWER(email) = LOWER(?)",
+      "SELECT id_cliente, nome_completo, CPF, email, telefone FROM tb_clientes WHERE id_cliente = ? OR LOWER(email) = LOWER(?)",
       [id || 0, email.trim()]
     );
 
+    if (clientes.length === 0) {
+      return res.status(403).json({
+        erro: "Faça login com uma conta de cliente cadastrada para registrar uma reserva.",
+      });
+    }
+
+    // 2. Busca o valor real da kitnet na tb_kitnets
+    const [kitnets] = await pool.query(
+      "SELECT id_kitnet, bairro, endereco, numero, valor_aluguel FROM tb_kitnets WHERE id_kitnet = ?",
+      [Number(id_kitnet)]
+    );
+
+    if (kitnets.length === 0) {
+      return res.status(404).json({ erro: "Kitnet não encontrada no banco de dados." });
+    }
+
     const cliente = clientes[0];
-    const dadosSolicitante = {
-      nome: cliente?.nome_completo || nome || "Cliente",
-      email: cliente?.email || email.trim(),
-      telefone: cliente?.telefone || telefone || null,
-      cpf: cliente?.CPF || null,
-    };
+    const kitnetDb = kitnets[0];
 
-    const unidade = kitnet || "Kitnet";
-    const valor = preco || "Sob consulta";
+    // Calcula o valor proporcional aos dias (base mensal de 30 dias)
+    const valorBanco = Number(kitnetDb.valor_aluguel);
+    const valorTotal = Number(valorBanco.toFixed(2));
 
-    await enviarEmailReservaCliente({
-      nome: dadosSolicitante.nome,
-      email: dadosSolicitante.email,
-      kitnet: unidade,
+    // 3. Grava na tb_reservas com os nomes exatos das suas colunas
+    const sqlReserva = `
+      INSERT INTO tb_reservas
+        (id_cliente, id_kitnet, data_entrada, data_saida, valor_total, status_reserva)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `;
+    const [resultado] = await pool.query(sqlReserva, [
+      cliente.id_cliente,
+      kitnetDb.id_kitnet,
       entrada,
       saida,
-      preco: valor,
+      valorTotal,
+      "Pendente",
+    ]);
+
+    const idReserva = resultado.insertId;
+    const unidade = kitnet || `Kitnet ${kitnetDb.bairro} (${kitnetDb.endereco}, nº ${kitnetDb.numero})`;
+    const valorFormatado = valorTotal.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
+    // 4. Envia os e-mails com o pedido e o valor total calculado
+    await enviarEmailReservaCliente({
+      nome: cliente.nome_completo || nome,
+      email: cliente.email,
+      kitnet: `${unidade} (Pedido #${idReserva})`,
+      entrada,
+      saida,
+      preco: `${valorFormatado} (${dias} ${dias === 1 ? "dia" : "dias"})`
     });
 
     await enviarEmailReservaAdmins({
-      ...dadosSolicitante,
-      kitnet: unidade,
+      nome: cliente.nome_completo || nome,
+      email: cliente.email,
+      telefone: cliente.telefone || telefone || null,
+      cpf: cliente.CPF || null,
+      kitnet: `${unidade} (Pedido #${idReserva})`,
       entrada,
       saida,
-      preco: valor,
+      preco: `${valorFormatado} (${dias} ${dias === 1 ? "dia" : "dias"})`
     });
 
-    return res.json({
+    return res.status(201).json({
       ok: true,
-      mensagem: "Solicitação de reserva enviada! Confira a confirmação no seu e-mail.",
+      id_reserva: idReserva,
+      valor_total: valorTotal,
+      mensagem: "Solicitação de reserva feita! Confira seu email",
     });
   } catch (err) {
     console.error("Erro ao processar reserva:", err);
-    return res.status(500).json({ erro: "Não foi possível enviar a solicitação de reserva agora." });
+    return res
+      .status(500)
+      .json({ erro: "Não foi possível salvar a solicitação de reserva agora." });
   }
 });
 

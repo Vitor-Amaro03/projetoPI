@@ -3,7 +3,8 @@
 
   // Mantém o mesmo tema claro/escuro escolhido no site
   try {
-    const temaSalvo = localStorage.getItem("theme") || localStorage.getItem("tema") || "light";
+    const temaSalvo =
+      localStorage.getItem("theme") || localStorage.getItem("tema") || "light";
     document.documentElement.setAttribute("data-theme", temaSalvo);
     document.body.classList.toggle("dark", temaSalvo === "dark");
   } catch {
@@ -53,7 +54,10 @@
     // 1. Confere se o usuário está logado
     const usuarioSalvo = sessionStorage.getItem("usuarioLogado");
     if (!usuarioSalvo) {
-      mostrarMensagem("Você precisa entrar na sua conta para reservar. Redirecionando...", true);
+      mostrarMensagem(
+        "Você precisa entrar na sua conta para reservar. Redirecionando...",
+        true
+      );
       setTimeout(() => {
         window.location.href = "./login.html";
       }, 1600);
@@ -79,13 +83,21 @@
     }
 
     if (saida <= entrada) {
-      mostrarMensagem("A data de saída deve ser posterior à data de entrada.", true);
+      mostrarMensagem(
+        "A data de saída deve ser posterior à data de entrada.",
+        true
+      );
       return;
     }
 
     // 3. Captura o nome e preço exibidos na página atual
-    const nomeKitnet = document.querySelector(".cabecalho h1")?.textContent.trim() || "Kitnet";
-    const precoKitnet = document.querySelector(".reserva .preco")?.textContent.replace(/\s+/g, " ").trim() || "";
+    const nomeKitnet =
+      document.querySelector(".cabecalho h1")?.textContent.trim() || "Kitnet";
+    const precoKitnet =
+      document
+        .querySelector(".reserva .preco")
+        ?.textContent.replace(/\s+/g, " ")
+        .trim() || "";
 
     const textoOriginal = btnReservar.textContent;
     btnReservar.disabled = true;
@@ -101,6 +113,7 @@
           nome: usuario.nome,
           telefone: usuario.telefone,
           kitnet: nomeKitnet,
+          id_kitnet: idKitnet,
           preco: precoKitnet,
           entrada,
           saida,
@@ -110,11 +123,14 @@
       const dados = await resposta.json();
 
       if (!resposta.ok) {
-        mostrarMensagem(dados.erro || "Não foi possível enviar a reserva.", true);
+        mostrarMensagem(
+          dados.erro || "Não foi possível enviar a reserva.",
+          true
+        );
         return;
       }
 
-      mostrarMensagem(dados.mensagem || "Solicitação de reserva enviada com sucesso!");
+      mostrarMensagem(dados.mensagem || "Solicitação de reserva feita! Confira seu email");
       formReserva.reset();
     } catch (erro) {
       console.error("Erro ao enviar reserva:", erro);
@@ -124,4 +140,9 @@
       btnReservar.textContent = textoOriginal;
     }
   });
+
+  const matchArquivo = window.location.pathname.match(/pousada(\d+)\.html/i);
+  const idKitnet = Number(
+    formReserva.dataset.kitnetId || (matchArquivo ? matchArquivo[1] : 0)
+  );
 })();
