@@ -32,6 +32,25 @@ async function enviarCodigoAdmin({ nome, email, codigo }) {
   });
 }
 
+// Armazena temporariamente os códigos de redefinição de senha dos clientes
+const codigosRedefinicao = new Map();
+
+async function enviarCodigoRedefinicao({ nome, email, codigo }) {
+  return transporter.sendMail({
+    from: `"Martin Martin Moradias" <${process.env.SMTP_USER}>`,
+    to: email,
+    subject: "Código para redefinir sua senha | Martin Martin Moradias",
+    html: `
+      <p>Olá, <strong>${nome}</strong>!</p>
+      <p>Recebemos uma solicitação para redefinir a senha da sua conta. Use o código abaixo para continuar:</p>
+      <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; margin: 20px 0;">
+        ${codigo}
+      </p>
+      <p>Este código expira em <strong>10 minutos</strong>. Se você não pediu essa alteração, basta ignorar este e-mail.</p>
+    `,
+  });
+}
+
 // Garante que a pasta public/uploads exista automaticamente
 if (!fs.existsSync(pastaUploads)) {
   fs.mkdirSync(pastaUploads, { recursive: true });
@@ -113,6 +132,41 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(pastaPublic));
 
+async function enviarEmailAdmins({ nome, sobrenome, email, whatsapp, telefone }) {
+  const [admins] = await pool.query(
+    "SELECT email FROM tb_admin WHERE email IS NOT NULL AND email != ''"
+  );
+
+  const emailsAdmins = admins
+    .map((admin) => admin.email.trim())
+    .filter(Boolean);
+
+  if (emailsAdmins.length === 0) {
+    console.warn("Nenhum e-mail de admin encontrado na tb_admin.");
+    return;
+  }
+
+  return transporter.sendMail({
+    from: `"Martin Martin Moradias" <${process.env.SMTP_USER}>`,
+    to: emailsAdmins,
+    replyTo: email,
+    subject: `Novo interesse em kitnet: ${nome} ${sobrenome}`,
+    html: `
+      <p>Uma pessoa que está interessada em uma das kitnets, aqui estão as informações dela:</p>
+      <ul>
+        <li><strong>Nome:</strong> ${nome} ${sobrenome}</li>
+        <li><strong>E-mail:</strong> ${email}</li>
+        <li><strong>Número / WhatsApp:</strong> ${whatsapp}</li>
+      </ul>
+      <p>
+        <a href="https://wa.me/${telefone}" target="_blank">
+          Iniciar conversa no WhatsApp
+        </a>
+      </p>
+    `,
+  });
+}
+
 app.post("/api/contato", async (req, res) => {
   const { nome, sobrenome, whatsapp, email, lgpd } = req.body || {};
 
@@ -128,15 +182,26 @@ app.post("/api/contato", async (req, res) => {
   }
 
   const telefone = digitos.startsWith("55") ? digitos : `55${digitos}`;
+
   try {
     await enviarEmail({
       nome: nome.trim(),
       sobrenome: sobrenome.trim(),
       email: email.trim(),
     });
+
+    await enviarEmailAdmins({
+      nome: nome.trim(),
+      sobrenome: sobrenome.trim(),
+      email: email.trim(),
+      whatsapp: String(whatsapp).trim(),
+      telefone,
+    });
+
     if (process.env.WA_TOKEN && process.env.WA_PHONE_NUMBER_ID) {
       await enviarWhatsApp({ nome: nome.trim(), telefone });
     }
+
     return res.json({
       ok: true,
       mensagem: `Obrigado, ${nome.trim()}! Enviamos uma confirmação para o seu e-mail.`,
@@ -147,6 +212,139 @@ app.post("/api/contato", async (req, res) => {
       .status(500)
       .json({ erro: "Não foi possível enviar a confirmação agora." });
   }
+});
+
+app.post("/api/login", async (req, res) => {
+  const { email, senha } = req.body;
+
+  if (!email || !senha) {
+    return res.status(400).json({ erro: "Preencha e-mail e senha." });
+  }
+
+  try {
+    const [admins] = await pool.query(
+      "SELECT id_adm AS id, nome, email, senha FROM tb_admin WHERE email = ?",
+      [email]
+    );
+
+    if (admins.length > 0) {
+      const admin = admins[0];
+
+      if (admin.senha !== senha) {
+        return res.status(401).json({
+          erro: "Senha incorreta.",
+          senhaIncorreta: true,
+          podeRedefinir: false,
+        });
+      }
+
+      const usuarioAdmin = {
+        id: admin.id,
+        nome: admin.nome,
+        email: admin.email,
+      };
+      const chave = admin.email.trim().toLowerCase();
+      const codigo = String(crypto.randomInt(100000, 1000000));
+
+      codigosAdmin.set(chave, {
+        codigo,
+        usuario: usuarioAdmin,
+        expiraEm: Date.now() + 5 * 60 * 1000, // 5 minutos
+        tentativas: 0,
+      });
+
+      await enviarCodigoAdmin({
+        nome: admin.nome,
+        email: admin.email,
+        codigo,
+      });
+
+      return res.json({
+        requerCodigo: true,
+        tipo: "admin",
+        email: admin.email,
+        mensagem: "Enviamos um código de 6 dígitos para o seu e-mail.",
+      });
+    }
+
+    const [clientes] = await pool.query(
+      "SELECT id_cliente AS id, nome_completo AS nome, email, senha FROM tb_clientes WHERE email = ?",
+      [email]
+    );
+
+    if (clientes.length > 0) {
+      const cliente = clientes[0];
+
+      if (cliente.senha !== senha) {
+        return res.status(401).json({
+          erro: "Senha incorreta.",
+          senhaIncorreta: true,
+          podeRedefinir: true,
+          email: cliente.email,
+        });
+      }
+
+      return res.json({
+        mensagem: "Login realizado com sucesso!",
+        tipo: "cliente",
+        usuario: {
+          id: cliente.id,
+          nome: cliente.nome,
+          email: cliente.email,
+        },
+      });
+    }
+
+    return res.status(401).json({ erro: "E-mail não cadastrado." });
+  } catch (err) {
+    console.error("Erro no login:", err);
+    return res.status(500).json({ erro: "Erro interno no servidor." });
+  }
+});
+
+// Verificação do código de acesso do admin (FORA da rota /api/login)
+app.post("/api/login/verificar-codigo", (req, res) => {
+  const { email, codigo } = req.body || {};
+
+  if (!email || !codigo) {
+    return res.status(400).json({ erro: "Informe o e-mail e o código." });
+  }
+
+  const chave = String(email).trim().toLowerCase();
+  const registro = codigosAdmin.get(chave);
+
+  if (!registro) {
+    return res
+      .status(400)
+      .json({ erro: "Nenhum código pendente. Faça login novamente." });
+  }
+
+  if (Date.now() > registro.expiraEm) {
+    codigosAdmin.delete(chave);
+    return res.status(400).json({
+      erro: "Código expirado. Faça login novamente para gerar outro.",
+    });
+  }
+
+  registro.tentativas += 1;
+  if (registro.tentativas > 5) {
+    codigosAdmin.delete(chave);
+    return res.status(429).json({
+      erro: "Muitas tentativas incorretas. Faça login novamente.",
+    });
+  }
+
+  if (String(codigo).trim() !== registro.codigo) {
+    return res.status(401).json({ erro: "Código inválido." });
+  }
+
+  codigosAdmin.delete(chave);
+
+  return res.json({
+    mensagem: "Login realizado com sucesso!",
+    tipo: "admin",
+    usuario: registro.usuario,
+  });
 });
 
 app.post("/api/login", async (req, res) => {
@@ -238,19 +436,34 @@ app.post("/api/login", async (req, res) => {
     }
 
     const [clientes] = await pool.query(
-      "SELECT id_cliente AS id, nome_completo AS nome, email FROM tb_clientes WHERE email = ? AND senha = ?",
-      [email, senha]
+      "SELECT id_cliente AS id, nome_completo AS nome, email, senha FROM tb_clientes WHERE email = ?",
+      [email]
     );
 
     if (clientes.length > 0) {
+      const cliente = clientes[0];
+
+      if (cliente.senha !== senha) {
+        return res.status(401).json({
+          erro: "Senha incorreta.",
+          senhaIncorreta: true,
+          podeRedefinir: true,
+          email: cliente.email,
+        });
+      }
+
       return res.json({
         mensagem: "Login realizado com sucesso!",
         tipo: "cliente",
-        usuario: clientes[0],
+        usuario: {
+          id: cliente.id,
+          nome: cliente.nome,
+          email: cliente.email,
+        },
       });
     }
 
-    return res.status(401).json({ erro: "E-mail ou senha inválidos." });
+    return res.status(401).json({ erro: "E-mail não cadastrado." });
   } catch (err) {
     console.error("Erro no login:", err);
     return res.status(500).json({ erro: "Erro interno no servidor." });
@@ -426,28 +639,116 @@ app.post("/api/clientes", async (req, res) => {
   }
 });
 
-app.put("/api/redefinir-senha/", async (req, res) => {
-  const email = req.body.email;
-  const novaSenha = req.body.novaSenha;
+// ETAPA 1: Gerar e enviar código de 6 dígitos para o e-mail do cliente
+app.post("/api/redefinir-senha/solicitar-codigo", async (req, res) => {
+  const { email } = req.body || {};
 
-  if (!email || !novaSenha) {
+  if (!email) {
+    return res.status(400).json({ erro: "Informe o e-mail cadastrado." });
+  }
+
+  const chave = String(email).trim().toLowerCase();
+
+  try {
+    const [clientes] = await pool.query(
+      "SELECT id_cliente, nome_completo, email FROM tb_clientes WHERE email = ?",
+      [chave]
+    );
+
+    if (clientes.length === 0) {
+      return res
+        .status(404)
+        .json({ erro: "Nenhuma conta de cliente encontrada com este e-mail." });
+    }
+
+    // Evita envios repetidos em menos de 30 segundos
+    const pendente = codigosRedefinicao.get(chave);
+    if (pendente && Date.now() - pendente.enviadoEm < 30 * 1000) {
+      return res
+        .status(429)
+        .json({ erro: "Aguarde alguns segundos antes de solicitar um novo código." });
+    }
+
+    const cliente = clientes[0];
+    const codigo = String(crypto.randomInt(100000, 1000000));
+
+    codigosRedefinicao.set(chave, {
+      codigo,
+      expiraEm: Date.now() + 10 * 60 * 1000, // 10 minutos
+      enviadoEm: Date.now(),
+      tentativas: 0,
+    });
+
+    await enviarCodigoRedefinicao({
+      nome: cliente.nome_completo,
+      email: cliente.email,
+      codigo,
+    });
+
+    return res.json({
+      mensagem: "Enviamos um código de 6 dígitos para o seu e-mail.",
+    });
+  } catch (erro) {
+    console.error("Erro ao enviar código de redefinição:", erro);
+    return res
+      .status(500)
+      .json({ erro: "Não foi possível enviar o código agora." });
+  }
+});
+
+// ETAPA 2: Validar o código e atualizar a senha no banco
+app.put("/api/redefinir-senha/", async (req, res) => {
+  const { email, codigo, novaSenha } = req.body || {};
+
+  if (!email || !codigo || !novaSenha) {
     return res
       .status(400)
-      .json({ mensagem: "Preencha e-mail e a nova senha." });
+      .json({ erro: "Preencha e-mail, código de verificação e a nova senha." });
+  }
+
+  const chave = String(email).trim().toLowerCase();
+  const registro = codigosRedefinicao.get(chave);
+
+  if (!registro) {
+    return res
+      .status(400)
+      .json({ erro: "Nenhum código pendente. Solicite um novo código." });
+  }
+
+  if (Date.now() > registro.expiraEm) {
+    codigosRedefinicao.delete(chave);
+    return res
+      .status(400)
+      .json({ erro: "Código expirado. Solicite um novo código." });
+  }
+
+  registro.tentativas += 1;
+  if (registro.tentativas > 5) {
+    codigosRedefinicao.delete(chave);
+    return res
+      .status(429)
+      .json({ erro: "Muitas tentativas incorretas. Solicite um novo código." });
+  }
+
+  if (String(codigo).trim() !== registro.codigo) {
+    return res.status(401).json({ erro: "Código de verificação inválido." });
   }
 
   try {
     const sql = "UPDATE tb_clientes SET senha = ? WHERE email = ?";
-    const [resultado] = await pool.query(sql, [novaSenha, email]);
+    const [resultado] = await pool.query(sql, [novaSenha, chave]);
 
     if (resultado.affectedRows === 0) {
-      return res.status(404).json({ mensagem: "Cliente não encontrado." });
+      return res.status(404).json({ erro: "Cliente não encontrado." });
     }
+
+    // Remove o código após o uso para impedir reutilização
+    codigosRedefinicao.delete(chave);
 
     return res.status(200).json({ mensagem: "Senha atualizada com sucesso!" });
   } catch (erro) {
     console.error("Erro ao atualizar senha:", erro);
-    return res.status(500).json({ mensagem: "Erro interno no servidor." });
+    return res.status(500).json({ erro: "Erro interno no servidor." });
   }
 });
 

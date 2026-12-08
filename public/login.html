@@ -92,13 +92,19 @@
               <input type="password" id="login-senha" name="senha" placeholder="Digite sua senha"
                 autocomplete="current-password" required>
             </div>
-
             <p id="mensagem-login" class="auth-feedback" aria-live="polite"></p>
-
+  
+            <div id="box-redefinir" class="auth-oculto" style="margin: -10px 0 18px;" hidden>
+            <a id="link-redefinir" href="./esqueceu-senha.html" class="auth-btn-link">
+              Esqueceu sua senha? Redefinir agora →
+            </a>
+          </div>
+  
             <button type="submit" id="btn-entrar" class="btn-principal">
               ENTRAR
             </button>
           </form>
+
 
           <div class="auth-rodape">
             <p class="auth-rodape__texto">Ainda não possui uma conta?</p>
@@ -110,7 +116,7 @@
         </div>
 
         <!-- ETAPA 2: CÓDIGO 2FA (APENAS ADMIN) -->
-        <div id="etapa-codigo" class="auth-oculto">
+        <div id="etapa-codigo" class="auth-oculto" hidden>
           <span class="eyebrow">Verificação de Segurança</span>
 
           <h2>

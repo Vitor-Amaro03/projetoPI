@@ -1,24 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#eee8de">
+  <meta name="description" content="Redefina a senha da sua conta na M&M Moradias.">
+
+  <title>Redefinir Senha | M&M MORADIAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
 </head>
-<body>
-    <div class="container">
-        <h2>Redefinir senha</h2>
-        <form id="form-esqueceu">
-            <input type="email" id="email-recuperacao" placeholder="Digite seu email" required>
-            <input type="password" id="nova-senha" placeholder="Digite sua nova senha" required>
-            <input type="password" id="confirmar-senha" placeholder="Confirme sua nova senha" required>
-            <button type="submit">Atualizar a senha</button>
-        </form>
-        <p id="mensagem"></p>
-        <a href="index.html" class="link">Voltar para o login</a>
+
+<body class="pagina-auth">
+
+  <nav class="topbar" id="topbar" aria-label="Navegação principal">
+    <a href="./index.html" class="topbar__brand">M&M</a>
+
+    <div class="topbar__links">
+      <a href="./index.html#blumenau">Blumenau</a>
+      <a href="./index.html#unidades">Unidades</a>
+      <a href="./login.html">Login</a>
     </div>
 
-    <script src="script.js"></script>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
+      Escuro
+    </button>
+  </nav>
+
+  <main class="auth-main">
+    <section class="cadastro-container auth-container">
+
+      <!-- Coluna Esquerda -->
+      <div class="cadastro-imagem auth-midia">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto">
+          <source src="video/gemini_generated_video_a98828e1.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero__overlay"></div>
+
+        <div class="auth-brand">
+          <span class="auth-brand__eyebrow">Blumenau • Santa Catarina</span>
+          <h1 class="auth-brand__title">
+            MARTIN &amp; MARTIN<br>MORADIAS
+          </h1>
+          <p class="auth-brand__subtitle">
+            Recuperação de acesso à conta
+          </p>
+        </div>
+
+        <div class="imagem-legenda auth-legenda">
+          <span>Segurança da Conta</span>
+          <span>Blumenau • SC</span>
+        </div>
+      </div>
+
+      <!-- Coluna Direita -->
+      <div class="cadastro-formulario auth-formulario">
+        <a href="./login.html" class="auth-voltar">← Voltar para o Login</a>
+
+        <!-- ETAPA 1: INFORMAR E-MAIL E PEDIR CÓDIGO -->
+        <div id="etapa-solicitar">
+          <span class="eyebrow">Recuperação de Acesso</span>
+
+          <h2>
+            Confirme seu e-mail,<br>
+            <em>enviaremos um código.</em>
+          </h2>
+
+          <div class="divisor"></div>
+
+          <form id="form-solicitar-codigo">
+            <div class="campo-grupo">
+              <label for="redefinir-email">E-mail da conta *</label>
+              <input type="email" id="redefinir-email" name="email" placeholder="seuemail@exemplo.com"
+                autocomplete="email" required>
+            </div>
+
+            <p id="mensagem-solicitar" class="auth-feedback" aria-live="polite"></p>
+
+            <button type="submit" id="btn-enviar-codigo" class="btn-principal">
+              ENVIAR CÓDIGO
+            </button>
+          </form>
+        </div>
+
+        <!-- ETAPA 2: DIGITAR CÓDIGO E NOVA SENHA -->
+        <div id="etapa-nova-senha" class="auth-oculto" hidden>
+          <span class="eyebrow">Verificação de Segurança</span>
+
+          <h2>
+            Crie uma nova senha,<br>
+            <em>digite o código recebido.</em>
+          </h2>
+
+          <div class="divisor"></div>
+
+          <p id="redefinir-descricao" class="auth-codigo-aviso">
+            Digite o código de 6 dígitos enviado para o seu e-mail.
+          </p>
+
+          <form id="form-redefinir">
+            <div class="campo-grupo">
+              <label for="redefinir-codigo">Código de verificação *</label>
+              <input type="text" id="redefinir-codigo" name="codigo" class="auth-input-codigo" inputmode="numeric"
+                autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="nova-senha">Nova senha *</label>
+              <input type="password" id="nova-senha" name="novaSenha" placeholder="Digite sua nova senha"
+                autocomplete="new-password" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="confirmar-senha">Confirmar nova senha *</label>
+              <input type="password" id="confirmar-senha" name="confirmarSenha" placeholder="Repita a nova senha"
+                autocomplete="new-password" required>
+            </div>
+
+            <p id="mensagem-redefinir" class="auth-feedback" aria-live="polite"></p>
+
+            <button type="submit" id="btn-redefinir" class="btn-principal">
+              SALVAR NOVA SENHA
+            </button>
+          </form>
+
+          <div class="auth-codigo-acoes">
+            <button type="button" id="btn-reenviar-redefinicao" class="auth-btn-link">
+              Reenviar código
+            </button>
+            <button type="button" id="btn-trocar-email" class="auth-btn-link">
+              ← Trocar e-mail
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="rodape-base auth-footer">
+    <span>MARTIN MARTIN MORADIAS</span>
+    <span>Blumenau • Santa Catarina</span>
+  </footer>
+
+  <script src="./esqueceu-senha.js" defer></script>
+
 </body>
+
 </html>

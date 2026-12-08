@@ -8,7 +8,10 @@
   function aplicarTema(escuro) {
     document.body.classList.toggle("dark", escuro);
     document.body.classList.toggle("dark-mode", escuro);
-    document.documentElement.setAttribute("data-theme", escuro ? "dark" : "light");
+    document.documentElement.setAttribute(
+      "data-theme",
+      escuro ? "dark" : "light"
+    );
 
     if (themeMeta) {
       themeMeta.setAttribute("content", escuro ? "#68574d" : "#eee8de");
@@ -19,7 +22,8 @@
     }
   }
 
-  const temaSalvo = localStorage.getItem("tema") || localStorage.getItem("theme");
+  const temaSalvo =
+    localStorage.getItem("tema") || localStorage.getItem("theme");
   aplicarTema(temaSalvo === "dark");
 
   if (themeBtn) {
@@ -50,6 +54,8 @@
   const btnConfirmar = document.getElementById("btn-confirmar-codigo");
   const btnReenviar = document.getElementById("btn-reenviar-codigo");
   const btnVoltar = document.getElementById("btn-voltar-login");
+  const boxRedefinir = document.getElementById("box-redefinir");
+  const linkRedefinir = document.getElementById("link-redefinir");
 
   let credenciaisPendentes = null;
   let cooldownTimer = null;
@@ -110,6 +116,10 @@
         btnEntrar.disabled = true;
         btnEntrar.textContent = "VERIFICANDO...";
       }
+      if (boxRedefinir) {
+        boxRedefinir.classList.add("auth-oculto");
+        boxRedefinir.hidden = true;
+      }
 
       try {
         const resposta = await fetch("/api/login", {
@@ -122,6 +132,18 @@
 
         if (!resposta.ok) {
           setFeedback(msgLogin, dados.erro || "E-mail ou senha inválidos.");
+
+          if (
+            dados.senhaIncorreta &&
+            dados.podeRedefinir &&
+            boxRedefinir &&
+            linkRedefinir
+          ) {
+            const emailDestino = encodeURIComponent(dados.email || email);
+            linkRedefinir.href = `./esqueceu-senha.html?email=${emailDestino}`;
+            boxRedefinir.classList.remove("auth-oculto");
+            boxRedefinir.hidden = false;
+          }
           return;
         }
 
@@ -166,7 +188,7 @@
       }
     });
   }
-
+  
   // 4. Etapa 2: Validação do código de 6 dígitos (Admin)
   if (formCodigo) {
     formCodigo.addEventListener("submit", async (event) => {
@@ -239,7 +261,10 @@
       const dados = await resposta.json();
 
       if (!resposta.ok) {
-        setFeedback(msgCodigo, dados.erro || "Não foi possível reenviar o código.");
+        setFeedback(
+          msgCodigo,
+          dados.erro || "Não foi possível reenviar o código."
+        );
         btnReenviar.disabled = false;
         return;
       }
@@ -286,4 +311,5 @@
     setFeedback(msgCodigo, "");
     inputEmail?.focus();
   });
-})();
+  }
+)();
