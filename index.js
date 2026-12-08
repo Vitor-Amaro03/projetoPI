@@ -340,7 +340,7 @@ app.post("/api/login", async (req, res) => {
     }
 
     const [clientes] = await pool.query(
-      "SELECT id_cliente AS id, nome_completo AS nome, email, senha FROM tb_clientes WHERE email = ?",
+      "SELECT id_cliente AS id, nome_completo AS nome, email, telefone, senha FROM tb_clientes WHERE email = ?",
       [email]
     );
 
@@ -363,10 +363,10 @@ app.post("/api/login", async (req, res) => {
           id: cliente.id,
           nome: cliente.nome,
           email: cliente.email,
+          telefone: cliente.telefone,
         },
       });
     }
-
     return res.status(401).json({ erro: "E-mail não cadastrado." });
   } catch (err) {
     console.error("Erro no login:", err);
@@ -825,7 +825,7 @@ app.put("/api/redefinir-senha/", async (req, res) => {
 });
 
 app.post("/api/reservas", async (req, res) => {
-  const { email, nome, kitnet, preco, entrada, saida } = req.body || {};
+  const { id, email, nome, telefone, kitnet, preco, entrada, saida } = req.body || {};
 
   if (!email) {
     return res.status(401).json({ erro: "Faça login para solicitar uma reserva." });
@@ -840,24 +840,22 @@ app.post("/api/reservas", async (req, res) => {
   }
 
   try {
-    // Busca todos os dados completos do cliente no banco
     const [clientes] = await pool.query(
-      "SELECT nome_completo, CPF, email, telefone FROM tb_clientes WHERE email = ?",
-      [email.trim()]
+      "SELECT nome_completo, CPF, email, telefone FROM tb_clientes WHERE id_cliente = ? OR LOWER(email) = LOWER(?)",
+      [id || 0, email.trim()]
     );
 
     const cliente = clientes[0];
     const dadosSolicitante = {
-      nome: cliente ? cliente.nome_completo : (nome || "Cliente"),
-      email: cliente ? cliente.email : email.trim(),
-      telefone: cliente ? cliente.telefone : null,
-      cpf: cliente ? cliente.CPF : null,
+      nome: cliente?.nome_completo || nome || "Cliente",
+      email: cliente?.email || email.trim(),
+      telefone: cliente?.telefone || telefone || null,
+      cpf: cliente?.CPF || null,
     };
 
     const unidade = kitnet || "Kitnet";
     const valor = preco || "Sob consulta";
 
-    // 1. E-mail de confirmação para o cliente
     await enviarEmailReservaCliente({
       nome: dadosSolicitante.nome,
       email: dadosSolicitante.email,
@@ -867,7 +865,6 @@ app.post("/api/reservas", async (req, res) => {
       preco: valor,
     });
 
-    // 2. E-mail detalhado para todos os admins
     await enviarEmailReservaAdmins({
       ...dadosSolicitante,
       kitnet: unidade,

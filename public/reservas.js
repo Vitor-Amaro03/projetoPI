@@ -96,8 +96,10 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          id: usuario.id,
           email: usuario.email,
           nome: usuario.nome,
+          telefone: usuario.telefone,
           kitnet: nomeKitnet,
           preco: precoKitnet,
           entrada,
