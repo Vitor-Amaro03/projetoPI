@@ -1,203 +1,353 @@
-* {
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =====================================================
+   VARIÁVEIS E BASE EDITORIAL — KITNET 03 (M&M MORADIAS)
+   ===================================================== */
+:root {
+  --bg: #eee8de;
+  --surface: #f7f3eb;
+  --input-bg: #ffffff;
+  --ink: #3e2f26;
+  --ink-soft: #7a685b;
+  --accent: #9c7a5b;
+  --accent-hover: #7e6045;
+  --caramel: #b88b68;
+  --line: #dfd5c7;
+  --topbar-bg: rgba(238, 232, 222, 0.88);
+  --shadow: 0 20px 45px rgba(62, 47, 38, 0.08);
+}
+
+/* Tema escuro alinhado à paleta marrom suave (#68574d) */
+:root[data-theme="dark"],
+body.dark,
+body.dark-mode {
+  --bg: #68574d;
+  --surface: #58483f;
+  --input-bg: #4b3d35;
+  --ink: #f6f1ea;
+  --ink-soft: #dfd5c7;
+  --accent: #b88b68;
+  --accent-hover: #c99d7a;
+  --caramel: #d9c7a8;
+  --line: rgba(246, 241, 234, 0.22);
+  --topbar-bg: rgba(88, 72, 63, 0.9);
+  --shadow: 0 22px 50px rgba(20, 15, 12, 0.28);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background-color: #eceae4; /* Creme Esbranquiçado / Off-White */
-  color: #484a4c;            /* Grafite Escuro / Preto Suave */
-  line-height: 1.6;
-  letter-spacing: 0.01em;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Barra superior */
+/* =====================================================
+   TOPO MINIMALISTA
+   ===================================================== */
 .topo {
-  background-color: #f6f4ef;
-  padding: 16px 24px;
-  border-bottom: 2px solid #cbb682; /* Bege Ouro Claro */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 5vw, 56px);
+  background-color: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .topo a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
-  color: #b7883e; /* Marrom Chocolate ao Leite */
-  font-weight: bold;
-  font-size: 14px;
+  color: var(--ink-soft);
+  transition: color 0.25s ease;
 }
 
 .topo a:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
-/* Container central */
+/* =====================================================
+   CONTAINER E CABEÇALHO EDITORIAL
+   ===================================================== */
 .container {
-  max-width: 960px;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 20px;
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 32px) 72px;
 }
 
-/* Cabeçalho da Kitnet */
 .cabecalho {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .pousada-nome {
-  color: #b7883e; /* Marrom Chocolate ao Leite */
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
+  color: var(--accent);
+  margin-bottom: 10px;
 }
 
 .cabecalho h1 {
-  font-size: 28px;
-  color: #2b2c2e;
-  letter-spacing: -0.02em;
-  margin-bottom: 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-bottom: 14px;
 }
 
 .detalhes {
-  font-size: 15px;
-  color: #666666;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
-/* Galeria de 3 fotos lado a lado */
+/* =====================================================
+   GALERIA DE FOTOS (GRID EDITORIAL)
+   ===================================================== */
 .fotos {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: repeat(2, 220px);
+  gap: 16px;
+  margin-bottom: 44px;
 }
 
 .fotos img {
-  width: 33.33%;
-  height: 220px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid #cbb682;
-  background-color: #dfd7c5;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  transition: transform 0.4s ease, box-shadow 0.35s ease;
 }
 
-/* Divisão entre Descrição (esquerda) e Reserva (direita) */
+.fotos img:first-child {
+  grid-row: 1 / span 2;
+}
+
+.fotos img:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* =====================================================
+   CONTEÚDO: DESCRIÇÃO + CARD DE RESERVA
+   ===================================================== */
 .conteudo {
-  display: flex;
-  gap: 32px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
 }
 
-/* Coluna de texto e lista */
 .descricao {
-  flex: 2;
-  background-color: #f7f5f0;
-  padding: 24px;
-  border-radius: 8px;
-  border: 1px solid #cbb682;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(28px, 4vw, 44px);
+  box-shadow: var(--shadow);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .descricao h2 {
-  font-size: 20px;
-  color: #2b2c2e;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e2dccd;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.descricao h2:not(:first-of-type) {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
 }
 
 .descricao p {
-  margin-bottom: 24px;
-  font-size: 15px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
 }
 
 .descricao ul {
-  list-style-position: inside;
-  columns: 2;
-  font-size: 15px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+  margin-top: 16px;
 }
 
 .descricao li {
-  margin-bottom: 8px;
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.descricao li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--caramel);
 }
 
 /* Card lateral de reserva */
 .reserva {
-  flex: 1;
-  background-color: #f7f5f0;
-  padding: 24px;
-  border-radius: 8px;
-  border: 2px solid #cbb682; /* Bege Ouro Claro */
+  position: sticky;
+  top: 88px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(26px, 3.5vw, 36px);
+  box-shadow: var(--shadow);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .preco {
-  font-size: 16px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e2dccd;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .preco strong {
-  font-size: 26px;
-  color: #b7883e; /* Marrom Chocolate ao Leite */
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 3vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.reserva form {
+  display: flex;
+  flex-direction: column;
 }
 
 .reserva label {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
 }
 
-.reserva input {
+.reserva input[type="date"] {
   width: 100%;
-  padding: 10px;
-  margin-bottom: 14px;
-  border: 1px solid #cbb682;
-  border-radius: 6px;
-  background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  color: #484a4c;
+  height: 44px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  background-color: var(--input-bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.35s ease;
 }
 
-.reserva button {
+.reserva input[type="date"]:focus {
+  border-color: var(--accent);
+}
+
+.reserva button[type="submit"] {
   width: 100%;
-  padding: 12px;
-  background-color: #b7883e; /* Marrom Chocolate ao Leite */
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  border-radius: 6px;
+  height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: #f6f1ea;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
-.reserva button:hover {
-  background-color: #9e7331;
+.reserva button[type="submit"]:hover {
+  background-color: var(--accent-hover);
 }
 
-/* Rodapé */
-.rodape {
-  text-align: center;
-  padding: 20px;
-  margin-top: 40px;
-  background-color: #f5d393; /* Bege Caramelo Tom Areia */
-  color: #484a4c;
-  font-size: 14px;
-  font-weight: bold;
+.reserva button[type="submit"]:active {
+  transform: translateY(1px);
 }
 
-/* Ajuste simples para telas de celular */
-@media (max-width: 700px) {
-  .fotos,
-  .conteudo {
-    flex-direction: column;
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+@media (max-width: 850px) {
+  .fotos {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 180px;
   }
 
-  .fotos img {
-    width: 100%;
+  .fotos img:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .reserva {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .fotos {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 210px);
+  }
+
+  .fotos img:first-child {
+    grid-column: auto;
   }
 
   .descricao ul {
-    columns: 1;
+    grid-template-columns: 1fr;
   }
 }

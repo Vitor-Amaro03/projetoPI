@@ -42,9 +42,8 @@
 
       const rect = hSection.getBoundingClientRect();
       const scrollable = hSection.offsetHeight - window.innerHeight;
-      const progress = scrollable > 0
-        ? Math.min(1, Math.max(0, -rect.top / scrollable))
-        : 0;
+      const progress =
+        scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
 
       const offsetX = progress * maxTranslate;
       hTrack.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
@@ -78,7 +77,7 @@
       { selector: ".carrossel-controles", stagger: 0 },
       { selector: ".blumenau-carrossel", stagger: 0 },
       { selector: ".manifesto__inner > *", stagger: 100 },
-      { selector: ".cadastro-container", stagger: 0 }
+      { selector: ".cadastro-container", stagger: 0 },
     ];
 
     const observer = new IntersectionObserver(
@@ -100,7 +99,7 @@
       },
       {
         threshold: 0.14,
-        rootMargin: "0px 0px -40px 0px"
+        rootMargin: "0px 0px -40px 0px",
       }
     );
 
@@ -231,7 +230,10 @@
     }
 
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#68574D" : "#eee8de");
+      themeMeta.setAttribute(
+        "content",
+        theme === "dark" ? "#68574D" : "#eee8de"
+      );
     }
 
     if (themeBtn) {
@@ -316,59 +318,83 @@
     });
   }
 
-function escaparHtml(texto) {
-  return String(texto ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+  function escaparHtml(texto) {
+    return String(texto ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-async function carregarKitnetsHome() {
-  const track = document.getElementById('horizontalTrack');
-  if (!track) return;
+  async function carregarKitnetsHome() {
+    const track = document.getElementById("horizontalTrack");
+    if (!track) return;
 
-  // Remove cards antigos mantendo o cabeçalho .horizontal-intro intacto
-  track.querySelectorAll('.card, .card-aviso').forEach((el) => el.remove());
+    // Remove cartões antigos mantendo o cabeçalho .horizontal-intro intacto
+    track.querySelectorAll(".card, .card-aviso").forEach((el) => el.remove());
 
-  const imagensPadrao = [
-    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80',
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80',
-    'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80'
-  ];
+    const imagensPadrao = [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+    ];
 
-  try {
-    const resposta = await fetch('/api/kitnets');
-    const kitnets = await resposta.json();
+    const paginasPorId = {
+      1: "./pousada1.html",
+      2: "./pousada2.html",
+      3: "./pousada3.html",
+      4: "./pousada4.html",
+    };
 
-    if (!resposta.ok || !Array.isArray(kitnets)) {
-      track.insertAdjacentHTML(
-        'beforeend',
-        '<p class="card-aviso">Não foi possível carregar as unidades no momento.</p>'
-      );
-      return;
-    }
+    const paginasPorOrdem = [
+      "./pousada1.html",
+      "./pousada2.html",
+      "./pousada3.html",
+      "./pousada4.html",
+    ];
 
-    if (kitnets.length === 0) {
-      track.insertAdjacentHTML(
-        'beforeend',
-        '<p class="card-aviso">Nenhuma kitnet disponível no momento.</p>'
-      );
-      return;
-    }
+    try {
+      const resposta = await fetch("/api/kitnets");
+      const kitnets = await resposta.json();
 
-    const cardsHtml = kitnets.map((kitnet, index) => {
-      const valorFormatado = Number(kitnet.valor_aluguel).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
+      if (!resposta.ok || !Array.isArray(kitnets)) {
+        track.insertAdjacentHTML(
+          "beforeend",
+          '<p class="card-aviso">Não foi possível carregar as unidades no momento.</p>'
+        );
+        return;
+      }
 
-      const numeroCard = String(index + 1).padStart(2, '0');
-      const imagem = kitnet.imagem || imagensPadrao[index % imagensPadrao.length];
+      if (kitnets.length === 0) {
+        track.insertAdjacentHTML(
+          "beforeend",
+          '<p class="card-aviso">Nenhuma kitnet disponível no momento.</p>'
+        );
+        return;
+      }
 
-      return `
-        <a class="card" href="#cadastro">
+      const cardsHtml = kitnets
+        .map((kitnet, index) => {
+          const valorFormatado = Number(kitnet.valor_aluguel).toLocaleString(
+            "pt-BR",
+            {
+              style: "currency",
+              currency: "BRL",
+            }
+          );
+
+          const numeroCard = String(index + 1).padStart(2, "0");
+          const imagem =
+            kitnet.imagem || imagensPadrao[index % imagensPadrao.length];
+
+          const destino =
+            paginasPorId[kitnet.id_kitnet] ||
+            paginasPorOrdem[index] ||
+            "#cadastro";
+
+          return `
+        <a class="card" href="${escaparHtml(destino)}">
           <div class="card__media">
             <img
               class="card__img"
@@ -387,79 +413,81 @@ async function carregarKitnetsHome() {
 
             <div class="card__price">
               <span>${valorFormatado} <small>/ mês</small></span>
-              <span class="card__cta">Consultar →</span>
+              <span class="card__cta">Ver detalhes →</span>
             </div>
           </div>
         </a>
       `;
-    }).join('');
+        })
+        .join("");
 
-    track.insertAdjacentHTML('beforeend', cardsHtml);
+      track.insertAdjacentHTML("beforeend", cardsHtml);
 
-    // Recalcula o tamanho da seção horizontal após inserir os cards
-    requestAnimationFrame(() => {
-      window.dispatchEvent(new Event('resize'));
-    });
-  } catch (erro) {
-    console.error('Erro ao carregar kitnets na home:', erro);
-    track.insertAdjacentHTML(
-      'beforeend',
-      '<p class="card-aviso">Erro de conexão com o servidor.</p>'
-    );
+      // Recalcula o tamanho da secção horizontal após inserir os cartões
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+      });
+    } catch (erro) {
+      console.error("Erro ao carregar kitnets na home:", erro);
+      track.insertAdjacentHTML(
+        "beforeend",
+        '<p class="card-aviso">Erro de conexão com o servidor.</p>'
+      );
+    }
   }
-}
 
-document.addEventListener('DOMContentLoaded', carregarKitnetsHome);
+  document.addEventListener("DOMContentLoaded", carregarKitnetsHome);
 
-// === ESTADO DE LOGIN NA TOPBAR DA HOME ===
-function atualizarTopbarUsuario() {
-  const authContainer = document.getElementById('topbarAuth');
-  if (!authContainer) return;
+  // === ESTADO DE LOGIN NA TOPBAR DA HOME ===
+  function atualizarTopbarUsuario() {
+    const authContainer = document.getElementById("topbarAuth");
+    if (!authContainer) return;
 
-  const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
-  const tipoUsuario = sessionStorage.getItem('tipoUsuario');
+    const usuarioSalvo = sessionStorage.getItem("usuarioLogado");
+    const tipoUsuario = sessionStorage.getItem("tipoUsuario");
 
-  if (!usuarioSalvo) {
-    authContainer.innerHTML = `
+    if (!usuarioSalvo) {
+      authContainer.innerHTML = `
       <a href="./login.html" class="topbar__auth-link">Entrar</a>
       <a href="./cadastro.html" class="topbar__auth-btn">Cadastrar</a>
     `;
-    return;
-  }
+      return;
+    }
 
-  let usuario = null;
-  try {
-    usuario = JSON.parse(usuarioSalvo);
-  } catch {
-    sessionStorage.clear();
-    return atualizarTopbarUsuario();
-  }
+    let usuario = null;
+    try {
+      usuario = JSON.parse(usuarioSalvo);
+    } catch {
+      sessionStorage.clear();
+      return atualizarTopbarUsuario();
+    }
 
-  const primeiroNome = String(usuario?.nome || 'Usuário')
-    .trim()
-    .split(/\s+/)[0]
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+    const primeiroNome = String(usuario?.nome || "Usuário")
+      .trim()
+      .split(/\s+/)[0]
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
 
-  const linkAdmin =
-    tipoUsuario === 'admin'
-      ? '<a href="./admin.html" class="topbar__auth-link">Painel Admin</a>'
-      : '';
+    const linkAdmin =
+      tipoUsuario === "admin"
+        ? '<a href="./admin.html" class="topbar__auth-link">Painel Admin</a>'
+        : "";
 
-  authContainer.innerHTML = `
+    authContainer.innerHTML = `
     <span class="topbar__user">Olá, ${primeiroNome}</span>
     ${linkAdmin}
     <button type="button" id="btnSairHome" class="topbar__auth-btn">Sair</button>
   `;
 
-  const btnSairHome = document.getElementById('btnSairHome');
-  if (btnSairHome) {
-    btnSairHome.addEventListener('click', () => {
-      sessionStorage.clear();
-      atualizarTopbarUsuario();
-    });
+    const btnSairHome = document.getElementById("btnSairHome");
+    if (btnSairHome) {
+      btnSairHome.addEventListener("click", () => {
+        sessionStorage.clear();
+        atualizarTopbarUsuario();
+      });
+    }
   }
-}
 
-document.addEventListener('DOMContentLoaded', atualizarTopbarUsuario);})();
+  document.addEventListener("DOMContentLoaded", atualizarTopbarUsuario);
+})();

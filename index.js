@@ -94,6 +94,78 @@ async function enviarEmail({ nome, sobrenome, email }) {
   });
 }
 
+function formatarDataBR(dataIso) {
+  const [ano, mes, dia] = String(dataIso).split("-");
+  if (!ano || !mes || !dia) return dataIso;
+  return `${dia}/${mes}/${ano}`;
+}
+
+async function enviarEmailReservaCliente({ nome, email, kitnet, entrada, saida, preco }) {
+  return transporter.sendMail({
+    from: `"Martin Martin Moradias" <${process.env.SMTP_USER}>`,
+    to: email,
+    subject: `Solicitação de reserva recebida: ${kitnet} | Martin Martin Moradias`,
+    html: `
+      <p>Olá, <strong>${nome}</strong>!</p>
+      <p>Recebemos a sua <strong>solicitação de reserva</strong> com sucesso. Confira os detalhes:</p>
+      <ul>
+        <li><strong>Unidade:</strong> ${kitnet}</li>
+        <li><strong>Valor exibido:</strong> ${preco}</li>
+        <li><strong>Data de entrada:</strong> ${formatarDataBR(entrada)}</li>
+        <li><strong>Data de saída:</strong> ${formatarDataBR(saida)}</li>
+      </ul>
+      <p>Nossa equipe vai analisar a disponibilidade e entrar em contato com você em breve para confirmar a reserva.</p>
+      <p>Atenciosamente,<br><strong>Martin Martin Moradias</strong></p>
+    `,
+  });
+}
+
+async function enviarEmailReservaAdmins({ nome, email, telefone, cpf, kitnet, entrada, saida, preco }) {
+  const [admins] = await pool.query(
+    "SELECT email FROM tb_admin WHERE email IS NOT NULL AND email != ''"
+  );
+
+  const emailsAdmins = admins
+    .map((admin) => admin.email.trim())
+    .filter(Boolean);
+
+  if (emailsAdmins.length === 0) {
+    console.warn("Nenhum e-mail de admin encontrado na tb_admin.");
+    return;
+  }
+
+  const digitosTelefone = String(telefone || "").replace(/\D/g, "");
+  const linkWhatsApp =
+    digitosTelefone.length >= 10
+      ? `<p><a href="https://wa.me/${digitosTelefone.startsWith("55") ? digitosTelefone : `55${digitosTelefone}`}" target="_blank">Iniciar conversa no WhatsApp</a></p>`
+      : "";
+
+  return transporter.sendMail({
+    from: `"Martin Martin Moradias" <${process.env.SMTP_USER}>`,
+    to: emailsAdmins,
+    replyTo: email,
+    subject: `Nova solicitação de reserva: ${kitnet} (${nome})`,
+    html: `
+      <p>Uma nova solicitação de reserva foi feita no site. Aqui estão todos os dados:</p>
+      <h3>Dados do cliente</h3>
+      <ul>
+        <li><strong>Nome completo:</strong> ${nome}</li>
+        <li><strong>E-mail:</strong> ${email}</li>
+        <li><strong>Telefone:</strong> ${telefone || "Não informado"}</li>
+        <li><strong>CPF:</strong> ${cpf || "Não informado"}</li>
+      </ul>
+      <h3>Dados da reserva</h3>
+      <ul>
+        <li><strong>Unidade:</strong> ${kitnet}</li>
+        <li><strong>Valor exibido:</strong> ${preco}</li>
+        <li><strong>Entrada:</strong> ${formatarDataBR(entrada)}</li>
+        <li><strong>Saída:</strong> ${formatarDataBR(saida)}</li>
+      </ul>
+      ${linkWhatsApp}
+    `,
+  });
+}
+
 async function enviarWhatsApp({ nome, telefone }) {
   const response = await fetch(
     `https://graph.facebook.com/v21.0/${process.env.WA_PHONE_NUMBER_ID}/messages`,
@@ -749,6 +821,68 @@ app.put("/api/redefinir-senha/", async (req, res) => {
   } catch (erro) {
     console.error("Erro ao atualizar senha:", erro);
     return res.status(500).json({ erro: "Erro interno no servidor." });
+  }
+});
+
+app.post("/api/reservas", async (req, res) => {
+  const { email, nome, kitnet, preco, entrada, saida } = req.body || {};
+
+  if (!email) {
+    return res.status(401).json({ erro: "Faça login para solicitar uma reserva." });
+  }
+
+  if (!entrada || !saida) {
+    return res.status(400).json({ erro: "Selecione as datas de entrada e saída." });
+  }
+
+  if (saida <= entrada) {
+    return res.status(400).json({ erro: "A data de saída precisa ser posterior à data de entrada." });
+  }
+
+  try {
+    // Busca todos os dados completos do cliente no banco
+    const [clientes] = await pool.query(
+      "SELECT nome_completo, CPF, email, telefone FROM tb_clientes WHERE email = ?",
+      [email.trim()]
+    );
+
+    const cliente = clientes[0];
+    const dadosSolicitante = {
+      nome: cliente ? cliente.nome_completo : (nome || "Cliente"),
+      email: cliente ? cliente.email : email.trim(),
+      telefone: cliente ? cliente.telefone : null,
+      cpf: cliente ? cliente.CPF : null,
+    };
+
+    const unidade = kitnet || "Kitnet";
+    const valor = preco || "Sob consulta";
+
+    // 1. E-mail de confirmação para o cliente
+    await enviarEmailReservaCliente({
+      nome: dadosSolicitante.nome,
+      email: dadosSolicitante.email,
+      kitnet: unidade,
+      entrada,
+      saida,
+      preco: valor,
+    });
+
+    // 2. E-mail detalhado para todos os admins
+    await enviarEmailReservaAdmins({
+      ...dadosSolicitante,
+      kitnet: unidade,
+      entrada,
+      saida,
+      preco: valor,
+    });
+
+    return res.json({
+      ok: true,
+      mensagem: "Solicitação de reserva enviada! Confira a confirmação no seu e-mail.",
+    });
+  } catch (err) {
+    console.error("Erro ao processar reserva:", err);
+    return res.status(500).json({ erro: "Não foi possível enviar a solicitação de reserva agora." });
   }
 });
 
