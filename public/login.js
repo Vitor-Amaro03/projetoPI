@@ -59,6 +59,7 @@
 
   let credenciaisPendentes = null;
   let cooldownTimer = null;
+  const tentativasSenha = {2: 1, 3: 2, 4: 3}; // Número de tentativas antes de sugerir redefinição
 
   function setFeedback(el, texto, sucesso = false) {
     if (!el) return;
@@ -109,6 +110,7 @@
       event.preventDefault();
 
       const email = inputEmail.value.trim();
+      const emailChave = email.toLowerCase();
       const senha = inputSenha.value;
 
       setFeedback(msgLogin, "");
@@ -131,21 +133,41 @@
         const dados = await resposta.json();
 
         if (!resposta.ok) {
-          setFeedback(msgLogin, dados.erro || "E-mail ou senha inválidos.");
+          if (dados.senhaIncorreta && dados.podeRedefinir) {
+            tentativasSenha[emailChave] = (tentativasSenha[emailChave] || 0) + 1;
+            const tentativas = tentativasSenha[emailChave];
 
-          if (
-            dados.senhaIncorreta &&
-            dados.podeRedefinir &&
-            boxRedefinir &&
-            linkRedefinir
-          ) {
-            const emailDestino = encodeURIComponent(dados.email || email);
-            linkRedefinir.href = `./esqueceu-senha.html?email=${emailDestino}`;
-            boxRedefinir.classList.remove("auth-oculto");
-            boxRedefinir.hidden = false;
+            if (tentativas >= 2) {
+              const emailDestino = encodeURIComponent(dados.email || email);
+              const urlRedefinir = `./esqueceu-senha.html?email=${emailDestino}`;
+
+              setFeedback(
+                msgLogin,
+                "Senha incorreta pela 2ª vez. Você pode redefinir sua senha abaixo."
+              );
+
+              if (boxRedefinir && linkRedefinir) {
+                linkRedefinir.href = urlRedefinir;
+                boxRedefinir.classList.remove("auth-oculto");
+                boxRedefinir.hidden = false;
+              }
+
+              // Se quiser jogar automaticamente para esqueceu-senha.html sem precisar clicar,
+              // basta descomentar as 3 linhas abaixo:
+              // setTimeout(() => {
+              //   window.location.href = urlRedefinir;
+              // }, 2000);
+            } else {
+              setFeedback(msgLogin, dados.erro || "Senha incorreta.");
+            }
+          } else {
+            setFeedback(msgLogin, dados.erro || "E-mail ou senha inválidos.");
           }
           return;
         }
+
+        // Login válido: zera o contador desse e-mail
+        delete tentativasSenha[emailChave];
 
         // Apenas admin passa pela etapa de código por e-mail
         if (dados.tipo === "admin" && dados.requerCodigo) {
@@ -175,7 +197,7 @@
           return;
         }
 
-        // Cliente (ou login já autenticado) entra diretamente
+        // Cliente entra diretamente
         concluirSessao(dados);
       } catch (erro) {
         console.error("Erro na requisição de login:", erro);

@@ -175,9 +175,12 @@
       const dados = await resposta.json();
 
       if (!resposta.ok) {
-        setFeedback(dados.erro || dados.mensagem || "Não foi possível atualizar a senha.");
-        return;
-      }
+      setFeedback(
+        msgRedefinir,
+        dados.erro || dados.mensagem || "Não foi possível atualizar a senha."
+      );
+      return;
+    }
 
       setFeedback(msgRedefinir, "Senha atualizada com sucesso! Redirecionando para o login...", true);
       setTimeout(() => {
