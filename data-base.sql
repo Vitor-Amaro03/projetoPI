@@ -1,7 +1,7 @@
 create database db_memMoradias;
 use db_memMoradias;
 create table tb_admin(
-    id_adm int primary key,
+    id_adm int primary key auto_increment,
     nome varchar(50) not null,
     CPF varchar(14) not null unique,
     email varchar(50) not null unique,
@@ -53,7 +53,7 @@ create table tb_pagamentos(
 );
 insert into tb_admin (nome, CPF, email, senha) values
 ('Thais Martin Martin', '442.340.498-22', 'thaismmartin@gmail.com', '140877'),
-('Melissa', '442.340.498-10', 'sonhosdamelmarques@gmail.com', '123456'),
-('Vitor Martin Amaro', '442.340.498-24', 'vitor.mamaro@outlook.com', '140872');
+('Vitor Martin Amaro', '442.340.498-24', 'vitor.mamaro@outlook.com', '140872'),
+('Melissa', '442.340.498-10', 'sonhosdamelmarques@gmail.com', '123456');
 use db_memMoradias;
 select * from tb_admin; 

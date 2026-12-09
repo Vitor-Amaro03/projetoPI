@@ -12,7 +12,7 @@ function aplicarTema(escuro) {
   }
 }
 
-const temaSalvo = localStorage.getItem('tema') || localStorage.getItem('theme');
+const temaSalvo = localStorage.getItem ('theme');
 aplicarTema(temaSalvo === 'dark');
 
 if (themeBtn) {

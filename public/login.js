@@ -23,7 +23,7 @@
   }
 
   const temaSalvo =
-    localStorage.getItem("tema") || localStorage.getItem("theme");
+    localStorage.getItem("theme");
   aplicarTema(temaSalvo === "dark");
 
   if (themeBtn) {

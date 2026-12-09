@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kitnet - Pousada Vista Bela</title>
   <link rel="stylesheet" href="css/pousada1.css">
 </head>
+
 <body>
+
+  <!-- Início do código VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+  <!-- Fim do código VLibras -->
 
   <header class="topo">
     <a href="index.html#unidades">&larr; Voltar para as pousadas</a>
@@ -27,10 +42,11 @@
     </section>
 
     <div class="conteudo">
-      
+
       <section class="descricao">
         <h2>Sobre o espaço</h2>
-        <p>Kitnet confortável e privativa. Ideal para casais ou viajantes que querem praticidade, com entrada independente e ambiente tranquilo.</p>
+        <p>Kitnet confortável e privativa. Ideal para casais ou viajantes que querem praticidade, com entrada
+          independente e ambiente tranquilo.</p>
 
         <h2>O que tem na kitnet</h2>
         <ul>
@@ -62,6 +78,7 @@
   </main>
 
 
-<script src="./reservas.js" defer></script>
+  <script src="./reservas.js" defer></script>
 </body>
+
 </html>

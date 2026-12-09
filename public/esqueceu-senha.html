@@ -22,8 +22,22 @@
 
 <body class="pagina-auth">
 
+  <!-- Início do código VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+  <!-- Fim do código VLibras -->
+
   <nav class="topbar" id="topbar" aria-label="Navegação principal">
-    <a href="#" class="topbar__brand"><img src="IMG/Selo Vintage Martin Martin Moradias.png" alt="Logo" width="64" height="64"></a>
+    <a href="#" class="topbar__brand"><img src="IMG/Selo Vintage Martin Martin Moradias.png" alt="Logo" width="64"
+        height="64"></a>
 
     <div class="topbar__links">
       <a href="./index.html#blumenau">Blumenau</a>

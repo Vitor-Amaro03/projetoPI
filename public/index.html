@@ -28,7 +28,8 @@
        ===================================================== -->
 
   <nav class="topbar" id="topbar" aria-label="Navegação principal">
-    <a href="#" class="topbar__brand"><img src="IMG/Selo Vintage Martin Martin Moradias.png" alt="Logo" width="64" height="64"></a>
+    <a href="#" class="topbar__brand"><img src="IMG/Selo Vintage Martin Martin Moradias.png" alt="Logo" width="64"
+        height="64"></a>
 
     <div class="topbar__links">
       <a href="#blumenau">Blumenau</a>
@@ -42,16 +43,23 @@
         <a href="./cadastro.html" class="topbar__auth-btn">Cadastrar</a>
       </div>
 
-      <button
-        class="theme-btn"
-        id="themeBtn"
-        type="button"
-        aria-label="Alternar tema claro e escuro"
-      >
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
         Escuro
       </button>
     </div>
   </nav>
+
+  <!-- Início do código VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
 
   <!-- =====================================================
        HERO COM VÍDEO ARQUITETÔNICO
@@ -135,9 +143,7 @@
 
               <article class="carrossel-slide ativo">
                 <div class="slide-media">
-                  <img
-                    src="IMG/OKTORBEFETS (2).jpg"
-                    alt="Parque Vila Germânica em Blumenau" loading="lazy">
+                  <img src="IMG/OKTORBEFETS (2).jpg" alt="Parque Vila Germânica em Blumenau" loading="lazy">
                   <span class="card-tag">Cultura &amp; Eventos</span>
                 </div>
 
@@ -155,9 +161,7 @@
 
               <article class="carrossel-slide">
                 <div class="slide-media">
-                  <img
-                    src="IMG/RUA.jpg"
-                    alt="Rua XV de Novembro em Blumenau" loading="lazy">
+                  <img src="IMG/RUA.jpg" alt="Rua XV de Novembro em Blumenau" loading="lazy">
                   <span class="card-tag">História &amp; Comércio</span>
                 </div>
 
@@ -195,8 +199,7 @@
 
               <article class="carrossel-slide">
                 <div class="slide-media">
-                  <img src="IMG/BAR.jpg"
-                    alt="Museu e Rota da Cerveja em Blumenau" loading="lazy">
+                  <img src="IMG/BAR.jpg" alt="Museu e Rota da Cerveja em Blumenau" loading="lazy">
                   <span class="card-tag">Gastronomia</span>
                 </div>
 

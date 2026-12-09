@@ -1107,3 +1107,7 @@ button,
     font-size: 0.64rem;
   }
 }
+
+div[vw] {
+  z-index: 9999 !important;
+}
