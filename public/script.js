@@ -154,7 +154,7 @@
 
     function startAutoplay() {
       stopAutoplay();
-      timer = setInterval(() => goToSlide(current + 1), 6000);
+      timer = setInterval(() => goToSlide(current + 1), 4000);
     }
 
     function stopAutoplay() {
