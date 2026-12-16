@@ -1,8 +1,4 @@
-/* =====================================================
-   AJUSTES ESPECÍFICOS — M&M MORADIAS (CADASTRO)
-   ===================================================== */
-
-/* Garante que a topbar nunca sobreponha o card */
+* ajustes do cadastro */
 body.pagina-cadastro #topbar.topbar {
   position: sticky;
   top: 0;
@@ -13,36 +9,39 @@ body.pagina-cadastro #topbar.topbar {
   padding: 40px 52px;
 }
 
-.pagina-cadastro .cadastro-formulario--compacto .auth-voltar {
+.cadastro-formulario--compacto .auth-voltar {
   margin-bottom: 18px;
 }
 
-.pagina-cadastro .cadastro-formulario--compacto .divisor {
+.cadastro-formulario--compacto .divisor {
   margin-bottom: 22px;
 }
 
-.pagina-cadastro .cadastro-formulario--compacto .campo-grupo {
+.cadastro-formulario--compacto .campo-grupo {
   margin-bottom: 14px;
 }
 
-/* CPF e Telefone lado a lado */
+/* cpf e telefone lado a lado */
 .cadastro-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 14px;
 }
 
-/* Feedback de sucesso (claro e escuro) */
+.cadastro-row > div {
+  flex: 1;
+}
+
+/* mensagem de sucesso */
 .auth-feedback--sucesso {
   color: #2f5d3a;
 }
 
 .pagina-auth.dark .auth-feedback--sucesso,
-.pagina-auth.dark-mode .auth-feedback--sucesso,
-[data-theme="dark"] .pagina-auth .auth-feedback--sucesso {
+.pagina-auth.dark-mode .auth-feedback--sucesso {
   color: #bde6c7;
 }
 
+/* celular */
 @media (max-width: 850px) {
   .pagina-cadastro .cadastro-formulario--compacto {
     padding: 32px 24px;
@@ -51,7 +50,7 @@ body.pagina-cadastro #topbar.topbar {
 
 @media (max-width: 600px) {
   .cadastro-row {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 0;
   }
 }

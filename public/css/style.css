@@ -13,9 +13,7 @@
   --topbar-bg: rgba(238, 232, 222, 0.92);
 }
 
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -29,10 +27,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Montserrat", sans-serif;
-  font-weight: 400;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: 0.3s;
 }
 
 img {
@@ -45,32 +41,17 @@ a {
   text-decoration: none;
 }
 
-a,
-button,
-.card,
-.topbar {
-  transition:
-    color 0.3s ease,
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 5%;
 }
 
-/* =====================================================
-   ANIMAÇÕES DE ENTRADA E SCROLL
-   ===================================================== */
-
+/* Animacoes */
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -79,28 +60,25 @@ button,
 }
 
 .hero__eyebrow {
-  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: heroFadeUp 0.8s ease forwards;
 }
 
 .hero__title {
-  animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: heroFadeUp 0.9s ease 0.2s backwards;
 }
 
 .hero__subtitle {
-  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+  animation: heroFadeUp 0.9s ease 0.4s backwards;
 }
 
 .hero__actions {
-  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both;
+  animation: heroFadeUp 0.9s ease 0.6s backwards;
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  transform: translateY(30px);
+  transition: 0.8s;
 }
 
 .reveal.is-visible {
@@ -108,30 +86,12 @@ button,
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__eyebrow,
-  .hero__title,
-  .hero__subtitle,
-  .hero__actions {
-    animation: none;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* =====================================================
-   BARRA SUPERIOR
-   ===================================================== */
-
+/* Topo */
 .topbar {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100%;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -139,6 +99,7 @@ button,
   padding: 22px 5%;
   color: #f7f3eb;
   border-bottom: 1px solid rgba(247, 243, 235, 0.16);
+  transition: 0.3s;
 }
 
 .topbar.is-scrolled {
@@ -146,14 +107,13 @@ button,
   background: var(--topbar-bg);
   color: var(--ink);
   border-bottom-color: var(--line);
-  backdrop-filter: blur(10px);
 }
 
 .topbar__brand {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
@@ -166,9 +126,10 @@ button,
 .topbar__links a {
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   opacity: 0.85;
+  transition: 0.3s;
 }
 
 .topbar__links a:hover {
@@ -180,13 +141,14 @@ button,
   padding: 8px 16px;
   background: transparent;
   color: inherit;
-  border: 1px solid currentColor;
-  font-family: inherit;
+  border: 1px solid;
+  font-family: "Montserrat", sans-serif;
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
+  transition: 0.3s;
 }
 
 .theme-btn:hover {
@@ -195,10 +157,7 @@ button,
   color: var(--btn-ink);
 }
 
-/* =====================================================
-   HERO ARQUITETÔNICO
-   ===================================================== */
-
+/* Banner Principal */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -211,23 +170,22 @@ button,
 
 .hero__video {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.86) contrast(1.02);
+  filter: saturate(0.86);
   z-index: 0;
 }
 
 .hero__overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(28, 22, 18, 0.8) 0%,
-    rgba(28, 22, 18, 0.28) 50%,
-    rgba(28, 22, 18, 0.45) 100%
-  );
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(28, 22, 18, 0.8), rgba(28, 22, 18, 0.35));
   z-index: 1;
 }
 
@@ -244,7 +202,7 @@ button,
   display: inline-block;
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: #dfd0be;
   margin-bottom: 18px;
@@ -252,18 +210,18 @@ button,
 
 .hero__title {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(40px, 6.5vw, 82px);
+  font-size: 72px;
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: 0.06em;
+  line-height: 1;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .hero__subtitle {
   margin-top: 20px;
-  font-size: clamp(13px, 1.4vw, 15px);
+  font-size: 15px;
   font-weight: 300;
-  letter-spacing: 0.08em;
+  letter-spacing: 1px;
   color: rgba(247, 243, 235, 0.85);
 }
 
@@ -279,17 +237,16 @@ button,
 }
 
 .hero__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   padding: 15px 30px;
   background: var(--accent);
   color: var(--btn-ink);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   border: 1px solid var(--accent);
+  transition: 0.3s;
 }
 
 .hero__button:hover {
@@ -300,7 +257,7 @@ button,
 .hero__link {
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: rgba(247, 243, 235, 0.85);
 }
@@ -309,10 +266,7 @@ button,
   color: #fff;
 }
 
-/* =====================================================
-   CABEÇALHO DE SEÇÕES
-   ===================================================== */
-
+/* Titulos das secoes */
 .secao-header {
   max-width: 640px;
   margin-bottom: 56px;
@@ -323,17 +277,16 @@ button,
   color: var(--accent);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 
 .secao-titulo {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(34px, 4.4vw, 54px);
+  font-size: 48px;
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: 0.01em;
+  line-height: 1.1;
   color: var(--ink);
   margin-bottom: 16px;
 }
@@ -349,10 +302,7 @@ button,
   color: var(--ink-soft);
 }
 
-/* =====================================================
-   BLUMENAU — CARROSSEL EDITORIAL
-   ===================================================== */
-
+/* Carrossel */
 .blumenau-section {
   background: var(--bg);
   padding: 112px 0;
@@ -374,13 +324,12 @@ button,
   display: flex;
   align-items: center;
   gap: 20px;
-  flex-shrink: 0;
 }
 
 .carrossel-contador {
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 2px;
   color: var(--ink-soft);
 }
 
@@ -392,7 +341,7 @@ button,
 .carrossel-btn {
   width: 46px;
   height: 46px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   background: var(--surface);
@@ -400,6 +349,7 @@ button,
   border: 1px solid var(--line);
   font-size: 16px;
   cursor: pointer;
+  transition: 0.3s;
 }
 
 .carrossel-btn:hover {
@@ -416,7 +366,7 @@ button,
 
 .carrossel-track {
   display: flex;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s ease;
 }
 
 .carrossel-slide {
@@ -437,28 +387,30 @@ button,
   height: 100%;
   object-fit: cover;
   filter: saturate(0.86);
-  transition: transform 0.7s ease;
+  transition: 0.6s;
 }
 
 .carrossel-slide:hover .slide-media img {
   transform: scale(1.03);
 }
 
-.card-tag {
+/* Tags das fotos */
+.card-tag,
+.card__tag {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 18px;
+  left: 18px;
   padding: 7px 12px;
   background: rgba(247, 243, 235, 0.94);
   color: #2c2520;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .slide-content {
-  padding: clamp(32px, 4.5vw, 60px);
+  padding: 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -468,14 +420,14 @@ button,
 .slide-numero {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 15px;
-  letter-spacing: 0.2em;
+  letter-spacing: 3px;
   color: var(--accent);
   margin-bottom: 18px;
 }
 
 .slide-content h3 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: 36px;
   font-weight: 400;
   line-height: 1.12;
   color: var(--ink);
@@ -495,7 +447,7 @@ button,
   border-top: 1px solid var(--line);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -510,10 +462,10 @@ button,
 .carrossel-dots .dot {
   width: 34px;
   height: 2px;
-  border: 0;
+  border: none;
   background: var(--line);
   cursor: pointer;
-  transition: width 0.3s ease, background-color 0.3s ease;
+  transition: 0.3s;
 }
 
 .carrossel-dots .dot.ativo {
@@ -521,10 +473,7 @@ button,
   background: var(--accent);
 }
 
-/* =====================================================
-   FAIXA EDITORIAL
-   ===================================================== */
-
+/* Faixa de texto */
 .manifesto {
   background: var(--surface);
   border-top: 1px solid var(--line);
@@ -539,7 +488,7 @@ button,
 
 .manifesto h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(32px, 4.5vw, 52px);
+  font-size: 44px;
   font-weight: 400;
   line-height: 1.12;
   margin-bottom: 16px;
@@ -548,13 +497,9 @@ button,
 .manifesto p {
   font-size: 14px;
   color: var(--ink-soft);
-  letter-spacing: 0.03em;
 }
 
-/* =====================================================
-   UNIDADES — MUDANÇA DE EIXO (SCROLL HORIZONTAL)
-   ===================================================== */
-
+/* Unidades (scroll horizontal) */
 .unidades.horizontal-section {
   position: relative;
   background: var(--bg);
@@ -576,23 +521,25 @@ button,
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 0 10vw 0 6vw;
+  padding: 0 10% 0 6%;
   width: max-content;
-  will-change: transform;
 }
 
 .horizontal-intro {
-  flex: 0 0 clamp(300px, 32vw, 440px);
+  width: 380px;
+  flex-shrink: 0;
   margin-bottom: 0;
   padding-right: 16px;
 }
 
 .horizontal-track .card {
-  flex: 0 0 clamp(300px, 28vw, 400px);
+  width: 350px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
+  transition: 0.3s;
 }
 
 .card:hover {
@@ -603,7 +550,7 @@ button,
 
 .card__media {
   position: relative;
-  height: clamp(230px, 44vh, 380px);
+  height: 290px;
   overflow: hidden;
   background: var(--surface-alt);
 }
@@ -613,24 +560,11 @@ button,
   height: 100%;
   object-fit: cover;
   filter: saturate(0.86);
-  transition: transform 0.6s ease;
+  transition: 0.5s;
 }
 
 .card:hover .card__img {
   transform: scale(1.04);
-}
-
-.card__tag {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 7px 12px;
-  background: rgba(247, 243, 235, 0.94);
-  color: #2c2520;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .card__info {
@@ -679,15 +613,15 @@ button,
 .card__cta {
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .horizontal-progress {
   position: absolute;
-  left: 6vw;
-  right: 6vw;
+  left: 6%;
+  right: 6%;
   bottom: 24px;
   display: flex;
   align-items: center;
@@ -697,7 +631,7 @@ button,
 .horizontal-progress__label {
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -717,11 +651,11 @@ button,
   transform-origin: left center;
   transform: scaleX(0);
 }
-
 /* =====================================================
    FORMULÁRIO DE CONTATO
    ===================================================== */
 
+/* Formulario de contato / cadastro no rodape */
 .footer-cadastro-kitnets {
   background: var(--bg);
   padding: 64px 5% 48px;
@@ -761,22 +695,21 @@ button,
   color: #f7f3eb;
   background: linear-gradient(to top, rgba(24, 19, 15, 0.65), transparent);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   padding: 26px;
 }
 
 .cadastro-formulario {
   background: var(--surface);
-  padding: clamp(36px, 5vw, 72px);
+  padding: 52px;
 }
 
 .cadastro-formulario h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: 32px;
   line-height: 1.12;
   font-weight: 500;
-  letter-spacing: 0.02em;
   color: var(--ink);
   text-transform: uppercase;
   margin-bottom: 18px;
@@ -797,7 +730,6 @@ button,
 
 .campo-grupo label {
   font-size: 11px;
-  letter-spacing: 0.05em;
   color: var(--ink-soft);
   margin-bottom: 7px;
 }
@@ -809,10 +741,10 @@ button,
   background: var(--input-bg);
   color: var(--ink);
   padding: 0 14px;
-  font-family: inherit;
+  font-family: "Montserrat", sans-serif;
   font-size: 13px;
   outline: none;
-  transition: border-color 0.25s ease;
+  transition: 0.25s;
 }
 
 .campo-grupo input:focus {
@@ -832,7 +764,6 @@ button,
 
 .campo-checkbox input {
   margin-top: 3px;
-  flex-shrink: 0;
   accent-color: var(--accent);
   cursor: pointer;
 }
@@ -849,13 +780,14 @@ button,
   min-height: 48px;
   background: var(--accent);
   color: var(--btn-ink);
-  font-family: inherit;
+  font-family: "Montserrat", sans-serif;
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   border: 1px solid var(--accent);
   cursor: pointer;
+  transition: 0.3s;
 }
 
 .btn-principal:hover {
@@ -869,6 +801,7 @@ button,
   justify-content: space-between;
   border: 1px solid var(--line);
   margin-top: 22px;
+  transition: 0.3s;
 }
 
 .btn-secundario:hover {
@@ -880,7 +813,7 @@ button,
   color: var(--ink);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 1.5px;
 }
 
 .btn-icone {
@@ -901,6 +834,7 @@ button,
   min-height: 18px;
 }
 
+/* Rodape */
 .rodape-base {
   max-width: 1200px;
   margin: 42px auto 0;
@@ -909,15 +843,52 @@ button,
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  letter-spacing: 0.18em;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
-/* =====================================================
-   MODO ESCURO — MARROM SUAVE (#68574D)
-   ===================================================== */
+/* Login e cadastro na topbar */
+.topbar__actions,
+.topbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 
+.topbar__auth-link,
+.topbar__user {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.88;
+  transition: 0.25s;
+}
+
+.topbar__auth-link:hover {
+  opacity: 1;
+}
+
+.topbar__auth-btn {
+  padding: 8px 14px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: inherit;
+  background: transparent;
+  border: 1px solid;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.topbar__auth-btn:hover {
+  background-color: rgba(156, 122, 91, 0.2);
+}
+
+/* Modo escuro */
 :root[data-theme="dark"] {
   --bg: #68574d;
   --surface: #58483f;
@@ -939,13 +910,19 @@ button,
   color: #f5f0e8;
 }
 
-/* =====================================================
-   RESPONSIVIDADE
-   ===================================================== */
-
+/* Responsividade */
 @media (max-width: 850px) {
   .topbar__links {
     display: none;
+  }
+
+  .hero__title {
+    font-size: 46px;
+  }
+
+  .secao-titulo,
+  .manifesto h2 {
+    font-size: 36px;
   }
 
   .blumenau-topo {
@@ -959,15 +936,14 @@ button,
 
   .slide-media {
     min-height: 280px;
-    aspect-ratio: 16 / 10;
   }
 
   .slide-content {
+    padding: 32px;
     border-left: 0;
     border-top: 1px solid var(--line);
   }
 
-  /* No celular/tablet, volta para o fluxo vertical natural */
   .unidades.horizontal-section {
     height: auto !important;
     padding: 76px 0;
@@ -990,21 +966,19 @@ button,
   }
 
   .horizontal-intro {
-    flex: none;
+    width: 100%;
     padding-right: 0;
     margin-bottom: 16px;
   }
 
   .horizontal-track .card {
-    flex: none;
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
   }
 
   .card__media {
-    height: auto;
-    aspect-ratio: 4 / 5;
+    height: 340px;
   }
 
   .horizontal-progress {
@@ -1025,73 +999,6 @@ button,
   }
 }
 
-@media (max-width: 600px) {
-  .hero {
-    padding: 110px 5% 52px;
-  }
-
-  .blumenau-section {
-    padding: 76px 0;
-  }
-
-  .rodape-base {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-}
-
-/* =====================================================
-   ÁREA DE AUTENTICAÇÃO NA TOPBAR (HOME)
-   ===================================================== */
-.topbar__actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.topbar__auth {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.topbar__auth-link,
-.topbar__user {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: inherit;
-  opacity: 0.88;
-  transition: opacity 0.25s ease;
-}
-
-.topbar__auth-link:hover {
-  opacity: 1;
-}
-
-.topbar__auth-btn {
-  padding: 8px 14px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  cursor: pointer;
-  transition: background-color 0.25s ease, opacity 0.25s ease;
-}
-
-.topbar__auth-btn:hover {
-  background-color: rgba(156, 122, 91, 0.2);
-}
-
 @media (max-width: 760px) {
   .topbar__user {
     display: none;
@@ -1104,7 +1011,27 @@ button,
 
   .topbar__auth-btn {
     padding: 7px 10px;
-    font-size: 0.64rem;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 110px 5% 52px;
+  }
+
+  .hero__title {
+    font-size: 38px;
+  }
+
+  .blumenau-section {
+    padding: 76px 0;
+  }
+
+  .rodape-base {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
   }
 }
 
