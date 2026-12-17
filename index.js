@@ -868,9 +868,9 @@ const [anoI, mesI, diaI] = String(entrada).split("-").map(Number);
       });
     }
 
-    // 2. Busca o valor real da kitnet na tb_kitnets
+    // 2. Busca os dados e a disponibilidade atual da kitnet na tb_kitnets
     const [kitnets] = await pool.query(
-      "SELECT id_kitnet, bairro, endereco, numero, valor_aluguel FROM tb_kitnets WHERE id_kitnet = ?",
+      "SELECT id_kitnet, bairro, endereco, numero, valor_aluguel, disponibilidade FROM tb_kitnets WHERE id_kitnet = ?",
       [Number(id_kitnet)]
     );
 
@@ -881,11 +881,17 @@ const [anoI, mesI, diaI] = String(entrada).split("-").map(Number);
     const cliente = clientes[0];
     const kitnetDb = kitnets[0];
 
-    // Calcula o valor proporcional aos dias (base mensal de 30 dias)
+    // Impede reservar se já estiver em análise, indisponível ou em manutenção
+    if (String(kitnetDb.disponibilidade).toLowerCase() !== "disponível") {
+      return res.status(409).json({
+        erro: "Esta kitnet já está indisponível ou com reserva em análise.",
+      });
+    }
+
     const valorBanco = Number(kitnetDb.valor_aluguel);
     const valorTotal = Number(valorBanco.toFixed(2));
 
-    // 3. Grava na tb_reservas com os nomes exatos das suas colunas
+    // 3. Grava na tb_reservas
     const sqlReserva = `
       INSERT INTO tb_reservas
         (id_cliente, id_kitnet, data_entrada, data_saida, valor_total, status_reserva)
@@ -900,14 +906,13 @@ const [anoI, mesI, diaI] = String(entrada).split("-").map(Number);
       "Pendente",
     ]);
 
-    const idReserva = resultado.insertId;
-    const unidade = kitnet || `Kitnet ${kitnetDb.bairro} (${kitnetDb.endereco}, nº ${kitnetDb.numero})`;
-    const valorFormatado = valorTotal.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
+    // 4. Muda automaticamente o status da kitnet para "Reserva em análise"
+    await pool.query(
+      "UPDATE tb_kitnets SET disponibilidade = ? WHERE id_kitnet = ?",
+      ["Reserva em análise", kitnetDb.id_kitnet]
+    );
 
-    // 4. Envia os e-mails com o pedido e o valor total calculado
+    // 5. Envia os e-mails com o pedido e o valor total calculado
     await enviarEmailReservaCliente({
       nome: cliente.nome_completo || nome,
       email: cliente.email,

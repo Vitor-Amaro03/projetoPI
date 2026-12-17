@@ -87,11 +87,12 @@ function mostrarFeedback(elemento, texto, tipo = '') {
 
 function classeStatus(disponibilidade) {
   const status = String(disponibilidade || '').toLowerCase();
-  if (status.includes('manuten')) return 'admin-card__tag--manutencao';
+  if (status.includes('anál') || status.includes('anal') || status.includes('manuten')) {
+    return 'admin-card__tag--manutencao';
+  }
   if (status.includes('indispon')) return 'admin-card__tag--indisponivel';
   return 'admin-card__tag--disponivel';
 }
-
 function sairModoEdicao() {
   idEmEdicao = null;
   formKitnet.reset();
